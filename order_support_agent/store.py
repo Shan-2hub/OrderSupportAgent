@@ -51,6 +51,10 @@ class OrderStore:
               order_id TEXT, reason TEXT NOT NULL, details TEXT NOT NULL,
               created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
             );
+            CREATE TABLE IF NOT EXISTS customers (
+              customer_id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, name TEXT NOT NULL,
+              password_hash TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            );
             """)
             order_columns = {row[1] for row in conn.execute("PRAGMA table_info(orders)")}
             if "payment_intent_id" not in order_columns:
@@ -69,6 +73,16 @@ class OrderStore:
         ]
         with self.connect() as conn:
             conn.executemany("INSERT OR IGNORE INTO orders (order_id,customer_id,status,total_cents,refundable_cents,currency,updated_at,payment_intent_id) VALUES (?,?,?,?,?,?,?,?)", orders)
+        from .passwords import hash_password
+        password = hash_password("DemoPass123!")
+        with self.connect() as conn:
+            conn.executemany(
+                "INSERT OR IGNORE INTO customers (customer_id,email,name,password_hash) VALUES (?,?,?,?)",
+                [
+                    ("CUST-001", "alex@example.demo", "Alex Morgan", password),
+                    ("CUST-002", "jordan@example.demo", "Jordan Lee", password),
+                ],
+            )
 
     def get_order(self, order_id: str, customer_id: str) -> dict[str, Any] | None:
         with self.connect() as conn:
@@ -184,3 +198,40 @@ class OrderStore:
             cur = conn.execute("INSERT INTO escalations (customer_id,order_id,reason,details) VALUES (?,?,?,?)",
                                (customer_id, order_id, reason, json.dumps(details, sort_keys=True)))
             return {"status": "escalated", "case_id": cur.lastrowid, "reason": reason}
+
+
+    def list_orders(self, customer_id: str) -> list[dict[str, Any]]:
+        with self.connect() as conn:
+            rows = conn.execute(
+                """SELECT order_id,customer_id,status,total_cents,refundable_cents,currency,updated_at
+                   FROM orders WHERE customer_id=? ORDER BY updated_at DESC, order_id""",
+                (customer_id,),
+            ).fetchall()
+        return [dict(row) for row in rows]
+
+    def list_refunds(self, customer_id: str) -> list[dict[str, Any]]:
+        with self.connect() as conn:
+            rows = conn.execute(
+                """SELECT refund_id,order_id,amount_cents,status,provider,created_at
+                   FROM refunds WHERE customer_id=? ORDER BY created_at DESC,refund_id DESC""",
+                (customer_id,),
+            ).fetchall()
+        return [dict(row) for row in rows]
+
+    def get_customer_by_email(self, email: str) -> dict[str, Any] | None:
+        with self.connect() as conn:
+            row = conn.execute("SELECT * FROM customers WHERE lower(email)=lower(?)", (email,)).fetchone()
+        return dict(row) if row else None
+
+    def get_customer_by_id(self, customer_id: str) -> dict[str, Any] | None:
+        with self.connect() as conn:
+            row = conn.execute("SELECT * FROM customers WHERE customer_id=?", (customer_id,)).fetchone()
+        return dict(row) if row else None
+
+    def create_customer(self, customer_id: str, email: str, name: str, password_hash: str) -> dict[str, Any]:
+        with self.connect() as conn:
+            conn.execute(
+                "INSERT INTO customers (customer_id,email,name,password_hash) VALUES (?,?,?,?)",
+                (customer_id, email.lower(), name, password_hash),
+            )
+        return {"customer_id": customer_id, "email": email.lower(), "name": name}
