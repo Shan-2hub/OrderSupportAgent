@@ -291,3 +291,9 @@ class PostgresOrderStore:
                 (customer_id, order_id, reason, Jsonb(details)),
             ).fetchone()
         return {"status": "escalated", "case_id": row["escalation_id"], "reason": reason}
+
+
+    def health_check(self) -> bool:
+        with self.connect() as conn:
+            conn.execute("SELECT 1").fetchone()
+        return True
