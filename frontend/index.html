@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101a2c" />
+  <meta name="description" content="Order Support - clear, secure and human-friendly order assistance." />
+  <title>Order Support | Help, without the hold music</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <section id="auth-screen" class="auth-shell">
+    <div class="auth-brand"><div class="brand-mark">O<span>·</span></div><span>ORDER SUPPORT</span><span class="demo-pill">CUSTOMER CARE</span></div>
+    <div class="auth-grid">
+      <div class="auth-story">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR ORDERS, IN GOOD HANDS</div>
+        <h1>Help that feels<br/><em>human.</em></h1>
+        <p>Track an order, understand a policy, or request a refund - with clear answers and a real person when it matters.</p>
+        <div class="trust-points">
+          <div><span class="trust-icon">✦</span><span><b>Grounded answers</b><small>Order facts come from your account, not guesswork.</small></span></div>
+          <div><span class="trust-icon">◈</span><span><b>Safe by design</b><small>Refund limits, identity checks and duplicate protection.</small></span></div>
+          <div><span class="trust-icon">↗</span><span><b>Human when needed</b><small>Complex or high-value requests are escalated.</small></span></div>
+        </div>
+        <div class="auth-footnote">Protected by account-level access and policy checks.</div>
+      </div>
+      <div class="auth-card">
+        <div class="auth-card-top"><div class="eyebrow">WELCOME TO SUPPORT</div><h2 id="auth-title">Sign in to your account</h2><p id="auth-subtitle">Pick up where you left off.</p></div>
+        <div class="auth-tabs" role="tablist"><button class="auth-tab active" data-auth-tab="login" type="button">Sign in</button><button class="auth-tab" data-auth-tab="register" type="button">Create account</button></div>
+        <form id="auth-form" class="auth-form">
+          <label id="name-field" class="field hidden">Full name<input id="auth-name" autocomplete="name" placeholder="Your name" /></label>
+          <label class="field">Email address<input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com" /></label>
+          <label class="field">Password<div class="password-wrap"><input id="auth-password" type="password" autocomplete="current-password" required placeholder="At least 10 characters" /><button id="toggle-password" type="button">Show</button></div></label>
+          <button id="auth-submit" class="btn btn-primary btn-wide" type="submit">Continue <span>→</span></button>
+          <div class="auth-divider"><span>OR TRY A DEMO ACCOUNT</span></div>
+        </form>
+        <div class="demo-logins">
+          <button type="button" class="demo-login" data-demo-customer="CUST-001"><span class="avatar avatar-lilac">AM</span><span><b>Alex Morgan</b><small>Sample customer · 2 orders</small></span><span class="demo-arrow">↗</span></button>
+          <button type="button" class="demo-login" data-demo-customer="CUST-002"><span class="avatar avatar-peach">JL</span><span><b>Jordan Lee</b><small>Sample customer · 1 order</small></span><span class="demo-arrow">↗</span></button>
+        </div>
+        <p class="auth-legal">Demo accounts use synthetic order records. No real payments are made.</p>
+      </div>
+    </div>
+    <footer class="page-footer"><span>© 2026 Order Support</span><span>Secure · Helpful · Account-aware</span></footer>
+  </section>
+
+  <section id="app-screen" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand"><div class="brand-mark">O<span>·</span></div><span>ORDER SUPPORT</span></div>
+      <div class="sidebar-caption">WORKSPACE</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span> Overview</button>
+        <button class="nav-item" data-view="orders"><span class="nav-icon">▤</span> My orders <span id="orders-nav-count" class="nav-count">0</span></button>
+        <button class="nav-item" data-view="refunds"><span class="nav-icon">↻</span> Refunds</button>
+        <button class="nav-item" data-view="policies"><span class="nav-icon">◇</span> Help & policies</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="support-mini"><div class="mini-spark">✦</div><b>Need a hand?</b><p>Our support assistant is here whenever you need it.</p><button type="button" data-view="chat">Start a conversation <span>→</span></button></div>
+        <button id="logout-btn" class="logout-btn"><span>⇥</span> Sign out</button>
+        <div class="sidebar-user"><span id="user-avatar" class="avatar avatar-lilac">AM</span><span><b id="user-name">Customer</b><small id="user-email">customer@example.com</small></span><span class="user-menu">···</span></div>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><div class="brand-mark">O<span>·</span></div><b>ORDER SUPPORT</b></div>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><b id="current-page-label">Overview</b></div>
+        <div class="topbar-right"><span class="secure-indicator"><i></i> Secure session</span><button class="icon-button" id="help-button" aria-label="Help">?</button></div>
+      </header>
+      <div class="content-area">
+        <section id="view-overview" class="view active">
+          <div class="welcome-row"><div><div class="eyebrow">YOUR SUPPORT SPACE</div><h1>Good to see you, <span id="welcome-name">there</span>.</h1><p>Here's what's happening with your orders today.</p></div><div class="date-chip"><span>◷</span><span id="today-date">Today</span></div></div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-icon icon-violet">▤</div><div class="stat-label">Total orders</div><div id="stat-orders" class="stat-value">—</div><div class="stat-note">Your order history</div></article>
+            <article class="stat-card"><div class="stat-icon icon-green">✓</div><div class="stat-label">Delivered</div><div id="stat-delivered" class="stat-value">—</div><div class="stat-note">Successfully received</div></article>
+            <article class="stat-card"><div class="stat-icon icon-amber">↻</div><div class="stat-label">Refunds recorded</div><div id="stat-refunds" class="stat-value">—</div><div class="stat-note">Including demo records</div></article>
+            <article class="stat-card"><div class="stat-icon icon-blue">✦</div><div class="stat-label">Self-service limit</div><div id="stat-limit" class="stat-value">$50</div><div class="stat-note">Above this, a person reviews it</div></article>
+          </div>
+          <div class="dashboard-grid">
+            <section class="panel orders-panel"><div class="panel-heading"><div><div class="eyebrow">RECENT ACTIVITY</div><h2>Your latest orders</h2></div><button class="text-link" data-view="orders">View all <span>→</span></button></div><div id="recent-orders" class="order-list"><div class="skeleton"></div><div class="skeleton"></div></div></section>
+            <section class="panel assistant-panel">
+              <div class="assistant-heading"><div class="assistant-orb">✦</div><div><div class="eyebrow">HERE TO HELP</div><h2>Ask Order Assist</h2></div><span class="online-dot"></span></div>
+              <p>Get help with delivery updates, returns, refunds and our support policy.</p>
+              <div class="suggestions"><button data-prompt="Where is order ORD-1001?">Track an order <span>↗</span></button><button data-prompt="What is your refund policy?">Refund policy <span>↗</span></button><button data-prompt="I need help with a refund for ORD-1001.">Request a refund <span>↗</span></button></div>
+              <button class="btn btn-primary btn-wide" data-view="chat">Chat with support <span>→</span></button>
+              <div class="assistant-foot"><i></i> Replies are checked against your order and support rules.</div>
+            </section>
+          </div>
+          <section class="panel policy-strip"><div class="policy-symbol">◇</div><div><b>Refunds made clear</b><p>Eligible refunds up to <strong>$50</strong> can be handled automatically. Larger requests go to a support specialist for approval.</p></div><button class="text-link" data-view="policies">Read policy <span>→</span></button></section>
+        </section>
+
+        <section id="view-orders" class="view">
+          <div class="page-heading"><div><div class="eyebrow">YOUR PURCHASES</div><h1>My orders</h1><p>Find an order, see its latest status, and get help with what comes next.</p></div><div class="search-box"><span>⌕</span><input id="order-search" placeholder="Search order ID or status..." /></div></div>
+          <div id="all-orders" class="orders-grid"></div>
+        </section>
+
+        <section id="view-refunds" class="view">
+          <div class="page-heading"><div><div class="eyebrow">PAYMENT ACTIVITY</div><h1>Refunds</h1><p>Review refund requests and their latest recorded status.</p></div></div>
+          <div class="refund-info-banner"><span>↻</span><div><b>Refunds stay within verified limits</b><p>Every request is checked against your order's remaining refundable balance. Requests above $50 require human approval.</p></div></div>
+          <div class="panel table-panel"><div class="panel-heading"><div><div class="eyebrow">HISTORY</div><h2>Refund activity</h2></div><span class="table-count" id="refund-count">0 records</span></div><div id="refund-table-wrap"></div></div>
+        </section>
+
+        <section id="view-policies" class="view">
+          <div class="page-heading"><div><div class="eyebrow">THE IMPORTANT DETAILS</div><h1>Help & policies</h1><p>Clear support guidelines, without the fine-print maze.</p></div></div>
+          <div class="policy-cards">
+            <article class="panel policy-card"><div class="policy-card-icon icon-violet">↻</div><div class="eyebrow">REFUNDS & RETURNS</div><h2>30-day refund window</h2><p>Refund eligibility is checked against your verified order and the remaining refundable balance.</p><div class="policy-rule"><span>Self-service limit</span><b>$50.00</b></div><div class="policy-rule"><span>Above the limit</span><b>Human approval</b></div></article>
+            <article class="panel policy-card"><div class="policy-card-icon icon-green">⌕</div><div class="eyebrow">ORDER SUPPORT</div><h2>Verified order details</h2><p>Order information is shown only after your account is verified as the order owner.</p><div class="policy-rule"><span>Supported topics</span><b>Orders, shipping, returns</b></div><div class="policy-rule"><span>Unknown orders</span><b>Escalated safely</b></div></article>
+            <article class="panel policy-card"><div class="policy-card-icon icon-blue">◇</div><div class="eyebrow">PRIVACY & SAFETY</div><h2>Your account stays yours</h2><p>Support tools cannot retrieve another customer's order or change an order without permission checks.</p><div class="policy-rule"><span>Duplicate refunds</span><b>Idempotency protected</b></div><div class="policy-rule"><span>Unclear requests</span><b>We ask first</b></div></article>
+          </div>
+          <div class="policy-note"><span>✦</span><div><b>Still unsure?</b><p>Ask the support assistant to explain a policy in plain language, or request a specialist to review your case.</p><button class="text-link" data-view="chat">Talk to support <span>→</span></button></div></div>
+        </section>
+
+        <section id="view-chat" class="view">
+          <div class="page-heading chat-page-heading"><div><div class="eyebrow">PERSONAL ORDER ASSISTANCE</div><h1>Let's sort it out.</h1><p>Ask anything about your own orders, refunds or support policies.</p></div><div class="chat-assurance"><i></i> Account verified</div></div>
+          <div class="chat-layout">
+            <section class="panel chat-panel">
+              <div class="chat-topline"><div class="assistant-orb">✦</div><div><b>Order Assist</b><small><i></i> Here to help · responses are validated</small></div><span class="chat-secure">⌑ Private</span></div>
+              <div id="chat-messages" class="chat-messages"><div class="message-row assistant-message"><div class="message-avatar">✦</div><div class="message-content"><div class="message-bubble">Hi <span id="chat-name">there</span>! I'm Order Assist. I can help track your orders, explain the refund policy, or check a refund request. What can I help you with?</div><div class="message-meta">Order Assist · Just now</div></div></div></div>
+              <div class="chat-quick-prompts"><span>Try asking</span><button data-prompt="Where is order ORD-1001?">Track ORD-1001</button><button data-prompt="What is your refund policy?">Refund policy</button><button data-prompt="Can I get a $20 refund for ORD-1001?">Refund $20</button></div>
+              <form id="chat-form" class="chat-composer"><textarea id="chat-input" rows="1" maxlength="4000" placeholder="Type your order question..." required></textarea><button id="chat-send" type="submit" aria-label="Send message">↑</button><div class="composer-caption">Press Enter to send · Shift + Enter for a new line</div></form>
+            </section>
+            <aside class="chat-aside">
+              <div class="panel chat-help-card"><div class="eyebrow">I CAN HELP WITH</div><div class="help-item"><span>▤</span><div><b>Order updates</b><small>Status, delivery and order totals</small></div></div><div class="help-item"><span>↻</span><div><b>Refund questions</b><small>Eligibility and request status</small></div></div><div class="help-item"><span>◇</span><div><b>Support policies</b><small>Returns, limits and next steps</small></div></div><div class="help-item"><span>↗</span><div><b>Specialist review</b><small>For requests needing human approval</small></div></div></div>
+              <div class="panel chat-privacy-card"><div class="privacy-icon">⌑</div><b>Your details stay private</b><p>We only look up orders connected to your signed-in customer account. Payment identifiers are never shown in chat.</p></div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+  </section>
+</body>
+</html>
