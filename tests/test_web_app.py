@@ -63,3 +63,16 @@ def test_demo_login_requires_flag_and_only_uses_seeded_customer(monkeypatch):
     assert allowed.status_code == 200
     denied = client.post("/auth/demo-token", json={"customer_id": "CUST-999"})
     assert denied.status_code == 422
+
+
+
+def test_customer_frontend_and_assets_are_served_same_origin():
+    client = TestClient(app)
+    page = client.get("/")
+    assert page.status_code == 200
+    assert "Order Support" in page.text
+    assert 'id="auth-screen"' in page.text
+
+    assets = client.get("/assets/app.js")
+    assert assets.status_code == 200
+    assert "support/dashboard" in assets.text
