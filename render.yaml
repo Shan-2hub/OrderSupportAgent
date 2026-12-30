@@ -6,7 +6,7 @@ services:
     region: singapore
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
-    autoDeploy: true
+    autoDeployTrigger: checksPass
     envVars:
       - key: DATABASE_URL
         fromDatabase:
@@ -32,8 +32,6 @@ services:
         value: "50"
       - key: REQUEST_TIMEOUT_SECONDS
         value: "15"
-      - key: OPENAI_API_KEY
-        sync: false
 
 databases:
   - name: order-support-db
@@ -41,4 +39,4 @@ databases:
     user: order_support
     plan: free
     region: singapore
-    postgresMajorVersion: 16
+    postgresMajorVersion: '16'
