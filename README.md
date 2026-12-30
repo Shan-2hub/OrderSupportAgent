@@ -209,11 +209,11 @@ Latest local verification during project assembly:
 
 ```text
 $ python -m pytest -q
-.........................................                                [100%]
-42 passed (elapsed time varies by machine)
+...........................................                              [100%]
+43 passed (elapsed time varies by machine)
 ```
 
-The reference scenario report in `reports/reference_scenarios.json` records 9/9 scenarios passed in this environment. `reports/prompt_validation.json` records all three prompt versions passing. `reports/assessment_partial_no_docker/` contains an explicitly partial assessor output showing static-evidence scoring when Docker is unavailable; it is not a claim that candidate execution was sandboxed. `reports/BUILD_VERIFICATION.md` records the environment and verification boundaries. The files under `traces/` whose `source` is `synthetic-fixture` are illustrative event examples, not assertions about external provider calls. The offline test suite does not verify live OpenAI/Anthropic/Ollama billing or a real Stripe refund.
+The reference scenario report in `reports/reference_scenarios.json` records 9/9 scenarios passed, and `reports/prompt_validation.json` records all three prompt versions passing. `reports/assessment_docker_run/` records the successful Docker-isolated candidate run and its generated rubric report; `traces/assessment_docker_run.jsonl` contains its structured candidate events. In this run the sandbox passed, but OpenAI returned `AuthenticationError`, so the displayed rubric score came from offline deterministic evidence scoring; the two-vendor panel remains incomplete and requires human review. `reports/assessment_partial_no_docker/` is an older partial report retained as historical evidence. `reports/BUILD_VERIFICATION.md` records verification boundaries. The files under `traces/` whose `source` is `synthetic-fixture` remain illustrative fixtures, not live provider calls.
 
 ## Security notes
 

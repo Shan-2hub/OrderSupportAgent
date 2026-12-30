@@ -12,3 +12,4 @@ benchmark_results.json
 *.log
 .DS_Store
 !traces/*_fixture.jsonl
+!traces/assessment_docker_run.jsonl

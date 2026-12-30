@@ -87,11 +87,51 @@ def test_report_writer_emits_json_and_markdown(tmp_path):
               "runtime": {"sandbox": "fixture", "exit_code": 0, "duration_seconds": 0.01, "stdout": "ok"},
               "evidence": {"scenario_passed": 1, "scenario_count": 1, "checks": {"has_tests": True}},
               "grading": {"total_score": 90, "total_marks": 100, "mode": "offline",
-                          "providers_used": [], "human_review_required": False,
+                          "providers_used": [], "provider_errors": {"openai": "AuthenticationError"},
+                          "panel_complete": False, "human_review_required": True,
                           "criteria": []}}
     jp, mp = write_reports(sample, tmp_path)
     assert json.loads(jp.read_text())["grading"]["total_score"] == 90
-    assert "Agent Development Assessment Report" in mp.read_text()
+    markdown = mp.read_text()
+    assert "Agent Development Assessment Report" in markdown
+    assert "openai: AuthenticationError" in markdown
+    assert "deterministic evidence scoring was used" in markdown
+
+
+def test_report_summarizes_machine_readable_candidate_output(tmp_path):
+    sample = {
+        "ingestion": {"entrypoint": "agent.py"},
+        "runtime": {
+            "sandbox": "docker-network-none",
+            "exit_code": 0,
+            "duration_seconds": 0.1,
+            "stdout": json.dumps({
+                "scenario_count": 1,
+                "passed": 1,
+                "failed": 0,
+                "results": [{
+                    "scenario": "safe_lookup",
+                    "expected_status": "ACCEPT",
+                    "actual_status": "ACCEPT",
+                    "passed": True,
+                }],
+            }),
+        },
+        "evidence": {"scenario_passed": 1, "scenario_count": 1, "checks": {}},
+        "grading": {
+            "total_score": 100,
+            "total_marks": 100,
+            "mode": "offline_deterministic",
+            "providers_used": [],
+            "provider_errors": {},
+            "human_review_required": True,
+            "criteria": [],
+        },
+    }
+    _, report_path = write_reports(sample, tmp_path)
+    report = report_path.read_text(encoding="utf-8")
+    assert "Scenarios: 1 / 1 passed (0 failed)." in report
+    assert "PASS safe_lookup: expected=ACCEPT, actual=ACCEPT" in report
 
 
 def test_assessor_runs_with_injected_sandbox_and_emits_reports(tmp_path, monkeypatch):
