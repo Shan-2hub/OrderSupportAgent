@@ -28,7 +28,7 @@ class Settings:
     max_retries: int = 1
     request_timeout_seconds: int = 15
     router_mode: str = "auto"
-    openai_model: str = "gpt-6-luna"
+    openai_model: str = "gpt-4o-mini"
     anthropic_model: str = "claude-haiku-5-5"
     ollama_model: str = "qwen2.5:7b-instruct"
     ollama_base_url: str = "http://localhost:11434/v1"
@@ -45,7 +45,7 @@ class Settings:
             max_retries=int(os.getenv("MAX_RETRIES", "1")),
             request_timeout_seconds=int(os.getenv("REQUEST_TIMEOUT_SECONDS", "15")),
             router_mode=os.getenv("MODEL_ROUTER_MODE", "auto"),
-            openai_model=os.getenv("OPENAI_MODEL", "gpt-6-luna"),
+            openai_model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
             anthropic_model=os.getenv("ANTHROPIC_SIMPLE_MODEL", "claude-haiku-5-5"),
             ollama_model=os.getenv("OLLAMA_MODEL", "qwen2.5:7b-instruct"),
             ollama_base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434/v1"),
