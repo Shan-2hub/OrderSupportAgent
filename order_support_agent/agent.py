@@ -12,6 +12,7 @@ from .models import CostLedger, ModelRouter
 from .observability import JsonlTracer
 from .prompting import PromptRegistry, build_user_prompt
 from .store import OrderStore
+import os
 from .tools.registry import ToolError, ToolRegistry
 from .validation import FiveLayerValidator
 
@@ -20,8 +21,17 @@ class OrderSupportAgent:
     def __init__(self, store: OrderStore | None = None, settings: Settings | None = None,
                  tracer: JsonlTracer | None = None, router: ModelRouter | None = None) -> None:
         self.settings = settings or Settings.from_env()
-        self.store = store or OrderStore()
-        self.store.seed_demo_data()
+        if store is not None:
+            self.store = store
+        else:
+            database_url = os.getenv("DATABASE_URL", "").strip()
+            if database_url:
+                from .postgres_store import PostgresOrderStore
+                self.store = PostgresOrderStore(database_url)
+            else:
+                self.store = OrderStore()
+        if os.getenv("SEED_DEMO_DATA", "true").lower() == "true":
+            self.store.seed_demo_data()
         self.tracer = tracer or JsonlTracer()
         self.tools = ToolRegistry(
             self.store,
