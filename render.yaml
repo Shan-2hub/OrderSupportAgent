@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: order-support-agent
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: order-support-db
+          property: connectionString
+      - key: CUSTOMER_TOKEN_SECRET
+        generateValue: true
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: ALLOW_DEMO_LOGIN
+        value: "true"
+      - key: PAYMENT_MODE
+        value: demo
+      - key: MODEL_ROUTER_MODE
+        value: auto
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: MAX_REQUEST_TOKENS
+        value: "5000"
+      - key: MAX_REQUEST_COST_USD
+        value: "0.02"
+      - key: REFUND_ESCALATION_THRESHOLD_USD
+        value: "50"
+      - key: REQUEST_TIMEOUT_SECONDS
+        value: "15"
+      - key: OPENAI_API_KEY
+        sync: false
+
+databases:
+  - name: order-support-db
+    databaseName: order_support
+    user: order_support
+    plan: free
+    region: singapore
+    postgresMajorVersion: 16
