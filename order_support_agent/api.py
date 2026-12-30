@@ -66,6 +66,10 @@ def _public_customer(customer: dict) -> dict:
 @app.get("/health")
 def health() -> dict[str, str]:
     database = "postgresql" if os.getenv("DATABASE_URL") else "sqlite"
+    try:
+        agent.store.health_check()
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Database health check failed.") from exc
     return {
         "status": "ok",
         "service": "order-support-agent",
