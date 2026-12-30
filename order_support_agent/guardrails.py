@@ -38,6 +38,7 @@ def exponential_backoff_retry(
     tracer: JsonlTracer,
     request_id: str,
     operation_name: str,
+    retryable: Callable[[Exception], bool] | None = None,
 ) -> T:
     if max_attempts < 1:
         raise ValueError("max_attempts must be positive")
@@ -54,6 +55,11 @@ def exponential_backoff_retry(
             tracer.emit("retry_attempt_failed", request_id=request_id,
                         operation=operation_name, attempt=attempt,
                         error_type=type(exc).__name__)
+            if retryable is not None and not retryable(exc):
+                tracer.emit("retry_skipped_non_transient", request_id=request_id,
+                            operation=operation_name, attempt=attempt,
+                            error_type=type(exc).__name__)
+                raise
             if attempt >= max_attempts:
                 tracer.emit("retry_exhausted", request_id=request_id,
                             operation=operation_name, attempts=max_attempts)
@@ -65,3 +71,18 @@ def exponential_backoff_retry(
             time.sleep(delay)
     assert last_error is not None
     raise last_error
+
+
+def is_transient_provider_error(exc: Exception) -> bool:
+    if isinstance(exc, (TimeoutError, ConnectionError)):
+        return True
+    status_code = getattr(exc, "status_code", None)
+    if isinstance(status_code, int):
+        return status_code == 429 or status_code >= 500
+    return type(exc).__name__ in {
+        "APIConnectionError",
+        "APITimeoutError",
+        "ConnectError",
+        "ConnectTimeout",
+        "ReadTimeout",
+    }

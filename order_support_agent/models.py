@@ -8,7 +8,7 @@ from typing import Any
 
 from .budget import BudgetGuard
 from .observability import JsonlTracer
-from .guardrails import exponential_backoff_retry
+from .guardrails import exponential_backoff_retry, is_transient_provider_error
 
 
 class CostLedger:
@@ -82,9 +82,10 @@ class ModelRouter:
                                 api_key="ollama", timeout=timeout, max_retries=0)
             else:
                 client = OpenAI(api_key=os.environ["OPENAI_API_KEY"], timeout=timeout, max_retries=0)
+            token_limit = {"max_tokens": 300} if provider == "ollama" else {"max_completion_tokens": 300}
             result = client.chat.completions.create(
                 model=model, messages=[{"role": "system", "content": "Preserve facts exactly."},
-                                       {"role": "user", "content": system}], max_tokens=300,
+                                       {"role": "user", "content": system}], **token_limit,
             )
             text = result.choices[0].message.content or ""
             return text, result.usage.prompt_tokens if result.usage else 0, result.usage.completion_tokens if result.usage else 0
@@ -167,6 +168,7 @@ class ModelRouter:
                     tracer=self.tracer,
                     request_id=request_id,
                     operation_name=f"{provider}_model_call",
+                    retryable=is_transient_provider_error,
                 )
                 if not rendered.strip():
                     raise ValueError("empty provider response")

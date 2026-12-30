@@ -4,7 +4,7 @@ Assembly verification date: 2026-12-30.
 
 ## Verified in this environment
 
-- `python -m pytest -q`: **43 tests passed**, including the final report-formatting changes.
+- `python -m pytest -q`: **45 tests passed**, including OpenAI request compatibility and offline-test isolation.
 - `python -m compileall -q assessment_agent order_support_agent candidate_order_support`: passed.
 - `python -m assessment_agent.cli validate-prompts`: all 3 prompt versions passed.
 - `python -m assessment_agent.cli scenarios`: 9 scenarios passed, 0 failed.
@@ -12,12 +12,12 @@ Assembly verification date: 2026-12-30.
 - Exponential backoff, retry exhaustion logging, timeout configuration, and hard tool-step limits are implemented and covered by tests.
 - Static ingestion detected `candidate_order_support/agent.py`; credential-pattern scan result: no known credential pattern detected.
 - User subsequently built `agent-capstone-sandbox:latest` successfully with Docker Desktop and ran the assessor. The generated report records `docker-network-none`, exit code 0, and 9/9 candidate scenarios passed. A copy of the report is saved under `assessment_docker_run/`, with 46 candidate trace events in `../traces/assessment_docker_run.jsonl`. The earlier `assessment_partial_no_docker/` report remains historical.
-- The displayed rubric score was 100/100 under deterministic evidence scoring; `providers_used` was empty and OpenAI returned `AuthenticationError`. This is not a live-provider grade and the required two-vendor panel remains incomplete.
+- The latest rubric score is 95.62/100 in `single_vendor_plus_deterministic` mode. OpenAI model `gpt-6-luna` successfully graded all seven criteria; latency was about 11.5 seconds and no provider errors were reported. The second vendor remains absent, so this is not a complete two-vendor panel and human review is required.
 - Stripe error handling now distinguishes definite 4xx provider rejection from ambiguous 5xx/network outcomes; ambiguous outcomes retain the refund reservation for manual reconciliation.
 
 ## Remaining integration limitations
 
-- OpenAI grading was attempted but rejected with `AuthenticationError`. Check the local key and any inherited `OPENAI_API_KEY` environment variable, then rerun if desired. Do not include the key in the repository or share it in chat.
+- OpenAI grading is live-verified for the latest run. The OpenAI request compatibility issues found during setup (unsupported `max_tokens` and `temperature=0` parameters) were corrected. Do not include the key in the repository or share it in chat.
 - Anthropic and Ollama are not configured. Topic 17's two-vendor panel therefore remains incomplete and requires human review.
 - No Stripe account, secret, or real/test payment intent was configured. Stripe request construction, idempotency header, response validation, 4xx/5xx classification, reservation/release behavior, and uncertainty handling are covered with mocked HTTP tests. Default `PAYMENT_MODE=demo` does not move money.
 - The build environment had no network access for installing packages. Tests ran against packages preinstalled in the assembly environment; the archive includes pinned direct dependencies in `requirements.txt` for reproducible local installation.
@@ -26,6 +26,7 @@ Assembly verification date: 2026-12-30.
 
 - `OrderStore.connect()` is now a transaction-scoped context manager that always closes SQLite handles. This addresses Windows `PermissionError [WinError 32]` when temporary scenario databases are removed.
 - The assessment panel explicitly loads `.env` before checking provider keys. The Docker candidate sandbox still never receives the key.
+- Automated tests disable local `.env` loading by default to prevent accidental live provider calls; the dedicated dotenv test uses a mocked provider.
 - CLI output now reports `panel_mode`, `panel_complete`, and `provider_errors`; one provider cannot be mistaken for a complete two-vendor panel.
 - A single-provider or offline-only grade sets `human_review_required=true`. Keep `PAYMENT_MODE=demo` when Stripe is not configured.
 

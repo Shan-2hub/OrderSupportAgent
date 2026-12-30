@@ -51,10 +51,13 @@ def test_panel_offline_fallback_is_explicit_and_require_dual_rejects_missing_key
         panel.grade({"checks": {}}, require_dual=True)
 
 
-def test_panel_loads_openai_key_from_dotenv_and_flags_missing_second_vendor(tmp_path, monkeypatch):
+def test_panel_loads_openai_key_from_dotenv_and_flags_missing_second_vendor(
+    tmp_path, monkeypatch, original_dotenv_loader
+):
     from assessment_agent import panel as panel_module
 
     monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(panel_module, "_load_dotenv", original_dotenv_loader)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("ASSESSOR_OPENAI_MODEL", raising=False)
@@ -172,6 +175,40 @@ def test_panel_reconciles_two_vendor_disagreement(monkeypatch, tmp_path):
     assert trace_events.count("panel_provider_started") == 2
     assert trace_events.count("panel_provider_succeeded") == 2
     assert "panel_grading_completed" in trace_events
+
+
+def test_openai_panel_uses_completion_token_limit_parameter(monkeypatch):
+    from types import SimpleNamespace
+    import openai
+    from assessment_agent.panel import _openai_grade
+
+    captured = {}
+    response = SimpleNamespace(
+        choices=[SimpleNamespace(message=SimpleNamespace(content=json.dumps({
+            "scores": [{
+                "id": "criterion",
+                "ratio": 0.8,
+                "evidence": ["observed"],
+                "remediation": "none",
+            }]
+        })))],
+    )
+
+    def create(**kwargs):
+        captured.update(kwargs)
+        return response
+
+    fake_client = SimpleNamespace(
+        chat=SimpleNamespace(completions=SimpleNamespace(create=create))
+    )
+    monkeypatch.setenv("OPENAI_API_KEY", "test-only-key")
+    monkeypatch.setattr(openai, "OpenAI", lambda **kwargs: fake_client)
+    result = _openai_grade({"criterion_ids": ["criterion"]})
+
+    assert result[0]["ratio"] == 0.8
+    assert captured["max_completion_tokens"] == 3000
+    assert "max_tokens" not in captured
+    assert "temperature" not in captured
 
 
 def test_docker_sandbox_uses_network_none_and_stages_without_env(tmp_path, monkeypatch):

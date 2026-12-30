@@ -8,7 +8,7 @@ from typing import Any
 from .rubric import RubricEngine
 from order_support_agent.observability import JsonlTracer
 from order_support_agent.config import _load_dotenv
-from order_support_agent.guardrails import exponential_backoff_retry
+from order_support_agent.guardrails import exponential_backoff_retry, is_transient_provider_error
 
 
 class PanelError(RuntimeError):
@@ -50,9 +50,9 @@ def _openai_grade(payload: dict[str, Any]) -> list[dict[str, Any]]:
         model=os.getenv("ASSESSOR_OPENAI_MODEL") or os.getenv("OPENAI_MODEL", "gpt-6-luna"),
         messages=[{"role": "system", "content": "You are a strict software assessment grader. Score only the supplied evidence. Return a JSON object with scores: one item per criterion, fields id, ratio (0..1), evidence (array), remediation (string). Never infer missing evidence."},
                   {"role": "user", "content": json.dumps(payload, sort_keys=True)}],
-        response_format={"type": "json_object"}, temperature=0, max_tokens=3000,
+        response_format={"type": "json_object"}, max_completion_tokens=3000,
     )
-    return _parse_panel(response.choices[0].message.content or "", payload["criterion_ids"])
+    return _parse_panel(response.choices[0].message.content or "", set(payload["criterion_ids"]))
 
 
 def _anthropic_grade(payload: dict[str, Any]) -> list[dict[str, Any]]:
@@ -65,7 +65,7 @@ def _anthropic_grade(payload: dict[str, Any]) -> list[dict[str, Any]]:
         messages=[{"role": "user", "content": json.dumps(payload, sort_keys=True)}],
     )
     text = "".join(block.text for block in response.content if getattr(block, "type", None) == "text")
-    return _parse_panel(text, payload["criterion_ids"])
+    return _parse_panel(text, set(payload["criterion_ids"]))
 
 
 class MultiModelPanel:
@@ -113,6 +113,7 @@ class MultiModelPanel:
                     tracer=self.tracer,
                     request_id="assessment_panel",
                     operation_name="openai_assessment_grade",
+                    retryable=is_transient_provider_error,
                 )
                 provider_metrics["openai"] = {"model": model, "latency_ms": round((time.perf_counter() - started) * 1000, 2),
                                                "estimated_input_tokens": estimated_input_tokens,
@@ -137,6 +138,7 @@ class MultiModelPanel:
                     tracer=self.tracer,
                     request_id="assessment_panel",
                     operation_name="anthropic_assessment_grade",
+                    retryable=is_transient_provider_error,
                 )
                 provider_metrics["anthropic"] = {"model": model, "latency_ms": round((time.perf_counter() - started) * 1000, 2),
                                                   "estimated_input_tokens": estimated_input_tokens,

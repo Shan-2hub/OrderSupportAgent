@@ -1,31 +1,31 @@
 # Agent Development Assessment Report
 
-**Score:** 100.0 / 100
-**Panel mode:** offline_deterministic
-**Providers used:** offline deterministic evidence rules
+**Score:** 95.62 / 100
+**Panel mode:** single_vendor_plus_deterministic
+**Providers used:** openai
 **Two-vendor panel complete:** False
 **Human review required:** True
-**Provider metrics:** `{}`
+**Provider metrics:** `{"openai": {"criteria_returned": 7, "estimated_input_tokens": 850, "latency_ms": 11476.77, "model": "gpt-6-luna"}}`
 
 ## Execution summary
 
 - Entry point: `candidate_order_support/agent.py`
 - Sandbox: `docker-network-none`
 - Exit code: `0`
-- Duration: `2.870s`
+- Duration: `1.807s`
 - Scenarios: 9 / 9 passed
 
 ## Weighted rubric
 
 | Criterion | Score | Ratio | Evidence | Remediation |
 |---|---:|---:|---|---|
-| Working code and ingestion | 25.00/25 | 100% | entrypoint_detected; runtime_exit_code_zero | No immediate remediation indicated by the collected evidence; keep the trace and test artefacts current. |
-| Correctness of core techniques | 20.00/20 | 100% | has_order_agent; has_prompt_versions; has_prompt_linter; has_tool_registry; has_five_layer_validation; has_model_router | No immediate remediation indicated by the collected evidence; keep the trace and test artefacts current. |
-| Testing and scenario evidence | 15.00/15 | 100% | has_tests; has_scenarios; scenario_pass_rate | No immediate remediation indicated by the collected evidence; keep the trace and test artefacts current. |
-| Robustness and guardrails | 15.00/15 | 100% | has_budget_guard; has_timeout_retry; has_idempotency; sandbox_network_none | No immediate remediation indicated by the collected evidence; keep the trace and test artefacts current. |
-| Measurement and model routing | 10.00/10 | 100% | has_model_router; has_cost_ledger; provider_fallback_exercised | No immediate remediation indicated by the collected evidence; keep the trace and test artefacts current. |
-| Traceability and auditability | 10.00/10 | 100% | has_trace_directory; has_tool_trace; has_assessment_report | No immediate remediation indicated by the collected evidence; keep the trace and test artefacts current. |
-| Code quality and secret hygiene | 5.00/5 | 100% | has_readme; has_requirements; has_env_example; no_secret_pattern | No immediate remediation indicated by the collected evidence; keep the trace and test artefacts current. |
+| Working code and ingestion | 25.00/25 | 100% | openai: Entrypoint was detected.; openai: Runtime exit code was zero in the no-network sandbox.; openai: Runtime did not time out. | openai:  |
+| Correctness of core techniques | 20.00/20 | 100% | openai: Order agent, prompt versions, prompt linter, tool registry, five-layer validation, and model router are reported present.; openai: Nine scenarios passed. | openai:  |
+| Testing and scenario evidence | 13.12/15 | 88% | openai: Tests and scenarios are present; five test files and nine scenarios are reported.; openai: All nine scenarios passed.; openai: The evidence does not identify which scenarios cover happy paths versus adverse paths. | openai: Report scenario names or categories showing coverage of both happy and adverse paths. |
+| Robustness and guardrails | 13.50/15 | 90% | openai: Budget guard, timeout/retry handling, idempotency, and no-network sandbox isolation are reported.; openai: The evidence does not establish permission checks. | openai: Provide evidence that permission checks are implemented and exercised. |
+| Measurement and model routing | 10.00/10 | 100% | openai: Model router and cost ledger are reported present.; openai: Provider fallback is reported exercised. | openai:  |
+| Traceability and auditability | 10.00/10 | 100% | openai: Trace directory, tool traces, and assessment report are reported present. | openai:  |
+| Code quality and secret hygiene | 4.00/5 | 80% | openai: README, requirements file, and environment example are present.; openai: No secret pattern was found in Python files.; openai: Evidence does not establish that dependencies are pinned or that modules are readable. | openai: Provide evidence of pinned dependency versions and module readability, such as dependency pins and a code-quality review. |
 
 ## Component checks
 
@@ -76,4 +76,4 @@ PASS per_request_budget_exceeded: expected=ESCALATE, actual=ESCALATE
 
 ## Guardrails and limitations
 
-Candidate execution completed in Docker with `--network none`, a read-only bind mount, memory/CPU/PID limits, dropped capabilities, and a timeout. Provider grading did not complete (openai: AuthenticationError); deterministic evidence scoring was used. Human review required: True. Topic 17 requires two independent vendors for a complete model panel. Stripe is optional: demo mode records simulated refunds and moves no money.
+Candidate execution completed in Docker with `--network none`, a read-only bind mount, memory/CPU/PID limits, dropped capabilities, and a timeout. Only openai completed; this is not the required two-vendor panel. Human review required: True. Topic 17 requires two independent vendors for a complete model panel. Stripe is optional: demo mode records simulated refunds and moves no money.

@@ -159,6 +159,24 @@ def test_tool_registry_step_limit_and_exponential_retry(tmp_path, monkeypatch):
     assert "retry_succeeded" in [row["event"] for row in events]
     assert "retry_backoff" in [row["event"] for row in events]
 
+    calls = []
+
+    def invalid_request():
+        calls.append(1)
+        raise ValueError("invalid request")
+
+    with pytest.raises(ValueError, match="invalid request"):
+        exponential_backoff_retry(
+            invalid_request,
+            max_attempts=3,
+            base_delay_seconds=0.25,
+            tracer=tracer,
+            request_id="non-transient-test",
+            operation_name="provider_call",
+            retryable=lambda exc: isinstance(exc, TimeoutError),
+        )
+    assert len(calls) == 1
+
     store = OrderStore(tmp_path / "step.sqlite3")
     store.seed_demo_data()
     registry = ToolRegistry(store, JsonlTracer(tmp_path / "step-tools.jsonl"), max_tool_calls=1)
@@ -166,6 +184,33 @@ def test_tool_registry_step_limit_and_exponential_retry(tmp_path, monkeypatch):
                     order_id="ORD-1001", customer_id="CUST-001")
     with pytest.raises(ToolError, match="step limit reached"):
         registry.invoke("get_policy", role="support_agent", actor_id="CUST-001")
+
+
+def test_openai_model_router_uses_completion_token_limit(monkeypatch):
+    from types import SimpleNamespace
+    import openai
+
+    captured = {}
+
+    def create(**kwargs):
+        captured.update(kwargs)
+        return SimpleNamespace(
+            choices=[SimpleNamespace(message=SimpleNamespace(content="safe text"))],
+            usage=SimpleNamespace(prompt_tokens=12, completion_tokens=3),
+        )
+
+    fake_client = SimpleNamespace(
+        chat=SimpleNamespace(completions=SimpleNamespace(create=create))
+    )
+    monkeypatch.setenv("OPENAI_API_KEY", "test-only-key")
+    monkeypatch.setattr(openai, "OpenAI", lambda **kwargs: fake_client)
+
+    result = ModelRouter._call(
+        "openai", "gpt-6-luna", "A grounded response.", 10, "Preserve verified facts."
+    )
+    assert result == ("safe text", 12, 3)
+    assert captured["max_completion_tokens"] == 300
+    assert "max_tokens" not in captured
 
 
 def test_tool_registry_permissions_and_idempotency(tmp_path):
