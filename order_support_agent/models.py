@@ -28,7 +28,7 @@ class CostLedger:
 class ModelRouter:
     """Optional real-provider wording layer. Business decisions always come from tools/rules."""
     MODEL_RATES = {
-        "gpt-6-luna": (0.10, 0.50),
+        "gpt-4o-mini": (0.10, 0.50),
         "claude-haiku-5-5": (0.10, 0.50),
         "claude-sonnet-5-6": (2.00, 10.00),
         "ollama": (0.0, 0.0),
@@ -50,7 +50,7 @@ class ModelRouter:
         if configured == "local":
             return [("ollama", os.getenv("OLLAMA_MODEL", "qwen2.5:7b-instruct"))] if local_enabled else []
         if configured == "openai":
-            return [("openai", os.getenv("OPENAI_MODEL", "gpt-6-luna"))] if openai_enabled else []
+            return [("openai", os.getenv("OPENAI_MODEL", "gpt-4o-mini"))] if openai_enabled else []
         if configured == "anthropic":
             model = os.getenv("ANTHROPIC_SIMPLE_MODEL" if complexity == "simple" else "ANTHROPIC_COMPLEX_MODEL",
                                   "claude-haiku-5-5" if complexity == "simple" else "claude-sonnet-5-6")
@@ -61,10 +61,10 @@ class ModelRouter:
             if anthropic_enabled:
                 providers.append(("anthropic", os.getenv("ANTHROPIC_COMPLEX_MODEL", "claude-sonnet-5-6")))
             if openai_enabled:
-                providers.append(("openai", os.getenv("OPENAI_MODEL", "gpt-6-luna")))
+                providers.append(("openai", os.getenv("OPENAI_MODEL", "gpt-4o-mini")))
         else:
             if openai_enabled:
-                providers.append(("openai", os.getenv("OPENAI_MODEL", "gpt-6-luna")))
+                providers.append(("openai", os.getenv("OPENAI_MODEL", "gpt-4o-mini")))
             if anthropic_enabled:
                 providers.append(("anthropic", os.getenv("ANTHROPIC_SIMPLE_MODEL", "claude-haiku-5-5")))
         if local_enabled:
