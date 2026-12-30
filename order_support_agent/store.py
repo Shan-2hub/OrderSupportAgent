@@ -235,3 +235,9 @@ class OrderStore:
                 (customer_id, email.lower(), name, password_hash),
             )
         return {"customer_id": customer_id, "email": email.lower(), "name": name}
+
+
+    def health_check(self) -> bool:
+        with self.connect() as conn:
+            conn.execute("SELECT 1").fetchone()
+        return True
