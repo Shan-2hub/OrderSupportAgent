@@ -1,0 +1,3 @@
+{"source":"synthetic-fixture","event":"assessment_ingested","entrypoint":"candidate_order_support/agent.py","file_count":42,"submission_sha256":"fixture-sha256-not-a-real-submission"}
+{"source":"synthetic-fixture","event":"candidate_execution_finished","sandbox":"docker-network-none","exit_code":0,"scenario_count":9,"scenario_passed":9}
+{"source":"synthetic-fixture","event":"assessment_graded","panel_mode":"offline_deterministic_fallback","providers":[],"score":100.0,"human_review_required":false}

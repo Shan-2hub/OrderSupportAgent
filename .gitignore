@@ -1,0 +1,14 @@
+.env
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+data/*.sqlite3
+traces/*.jsonl
+reports/latest/
+reports/run-*/
+benchmark_results.json
+*.log
+.DS_Store
+!traces/*_fixture.jsonl

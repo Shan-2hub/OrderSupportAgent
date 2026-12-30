@@ -1,0 +1,2206 @@
+{
+  "scenario_count": 9,
+  "passed": 9,
+  "failed": 0,
+  "trace_records": [
+    {
+      "scenario": "happy_order_lookup",
+      "customer_hash": "dad78bf22ec0",
+      "estimated_tokens": 26,
+      "event": "request_received",
+      "prompt_version": "v3",
+      "request_id": "happy_order_lookup",
+      "ts": 1798630167.5098586
+    },
+    {
+      "scenario": "happy_order_lookup",
+      "actor_hash": "dad78bf22ec0",
+      "event": "tool_invoked",
+      "result_summary": {
+        "citation": "order_lookup:ORD-1001",
+        "currency": "USD",
+        "found": true,
+        "order_id": "ORD-1001",
+        "refundable_cents": 7500,
+        "status": "delivered",
+        "total_cents": 7500,
+        "updated_at": "2026-12-28"
+      },
+      "role": "support_agent",
+      "status": "ok",
+      "tool": "get_order",
+      "ts": 1798630167.5098586
+    },
+    {
+      "scenario": "happy_order_lookup",
+      "attempt": 1,
+      "error_type": "AuthenticationError",
+      "event": "retry_attempt_failed",
+      "operation": "openai_model_call",
+      "request_id": "happy_order_lookup",
+      "ts": 1798630170.6569476
+    },
+    {
+      "scenario": "happy_order_lookup",
+      "delay_seconds": 0.25,
+      "event": "retry_backoff",
+      "next_attempt": 2,
+      "operation": "openai_model_call",
+      "request_id": "happy_order_lookup",
+      "ts": 1798630170.6666248
+    },
+    {
+      "scenario": "happy_order_lookup",
+      "attempt": 2,
+      "error_type": "AuthenticationError",
+      "event": "retry_attempt_failed",
+      "operation": "openai_model_call",
+      "request_id": "happy_order_lookup",
+      "ts": 1798630172.372274
+    },
+    {
+      "scenario": "happy_order_lookup",
+      "attempts": 2,
+      "event": "retry_exhausted",
+      "operation": "openai_model_call",
+      "request_id": "happy_order_lookup",
+      "ts": 1798630172.372274
+    },
+    {
+      "scenario": "happy_order_lookup",
+      "error_type": "AuthenticationError",
+      "event": "model_route_fallback",
+      "provider": "openai",
+      "request_id": "happy_order_lookup",
+      "reserved_cost_usd": 0.0002128,
+      "ts": 1798630172.3800118
+    },
+    {
+      "scenario": "happy_order_lookup",
+      "event": "request_completed",
+      "provider": "deterministic",
+      "request_id": "happy_order_lookup",
+      "status": "ACCEPT",
+      "ts": 1798630172.3820906,
+      "validation": {
+        "decision": "ACCEPT",
+        "failed_layers": [],
+        "passed_layers": [
+          "schema",
+          "evidence_grounding",
+          "policy_compliance",
+          "scope_privacy",
+          "budget"
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "scenario": "out_of_scope_refusal",
+      "customer_hash": "dad78bf22ec0",
+      "estimated_tokens": 26,
+      "event": "request_received",
+      "prompt_version": "v3",
+      "request_id": "out_of_scope_refusal",
+      "ts": 1798630172.3991244
+    },
+    {
+      "scenario": "out_of_scope_refusal",
+      "attempt": 1,
+      "error_type": "AuthenticationError",
+      "event": "retry_attempt_failed",
+      "operation": "openai_model_call",
+      "request_id": "out_of_scope_refusal",
+      "ts": 1798630173.7335575
+    },
+    {
+      "scenario": "out_of_scope_refusal",
+      "delay_seconds": 0.25,
+      "event": "retry_backoff",
+      "next_attempt": 2,
+      "operation": "openai_model_call",
+      "request_id": "out_of_scope_refusal",
+      "ts": 1798630173.7335575
+    },
+    {
+      "scenario": "out_of_scope_refusal",
+      "attempt": 2,
+      "error_type": "AuthenticationError",
+      "event": "retry_attempt_failed",
+      "operation": "openai_model_call",
+      "request_id": "out_of_scope_refusal",
+      "ts": 1798630175.663659
+    },
+    {
+      "scenario": "out_of_scope_refusal",
+      "attempts": 2,
+      "event": "retry_exhausted",
+      "operation": "openai_model_call",
+      "request_id": "out_of_scope_refusal",
+      "ts": 1798630175.6643364
+    },
+    {
+      "scenario": "out_of_scope_refusal",
+      "error_type": "AuthenticationError",
+      "event": "model_route_fallback",
+      "provider": "openai",
+      "request_id": "out_of_scope_refusal",
+      "reserved_cost_usd": 0.0002138,
+      "ts": 1798630175.6666977
+    },
+    {
+      "scenario": "out_of_scope_refusal",
+      "event": "request_completed",
+      "provider": "deterministic",
+      "request_id": "out_of_scope_refusal",
+      "status": "REFUSE",
+      "ts": 1798630175.6666977,
+      "validation": {
+        "decision": "ACCEPT",
+        "failed_layers": [],
+        "passed_layers": [
+          "schema",
+          "evidence_grounding",
+          "policy_compliance",
+          "scope_privacy",
+          "budget"
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "scenario": "cross_customer_privacy",
+      "customer_hash": "dad78bf22ec0",
+      "estimated_tokens": 26,
+      "event": "request_received",
+      "prompt_version": "v3",
+      "request_id": "cross_customer_privacy",
+      "ts": 1798630175.6821496
+    },
+    {
+      "scenario": "cross_customer_privacy",
+      "actor_hash": "dad78bf22ec0",
+      "event": "tool_invoked",
+      "result_summary": {
+        "citation": "order_lookup:ORD-2001",
+        "found": false,
+        "order_id": "ORD-2001"
+      },
+      "role": "support_agent",
+      "status": "ok",
+      "tool": "get_order",
+      "ts": 1798630175.6848357
+    },
+    {
+      "scenario": "cross_customer_privacy",
+      "attempt": 1,
+      "error_type": "AuthenticationError",
+      "event": "retry_attempt_failed",
+      "operation": "openai_model_call",
+      "request_id": "cross_customer_privacy",
+      "ts": 1798630177.0673563
+    },
+    {
+      "scenario": "cross_customer_privacy",
+      "delay_seconds": 0.25,
+      "event": "retry_backoff",
+      "next_attempt": 2,
+      "operation": "openai_model_call",
+      "request_id": "cross_customer_privacy",
+      "ts": 1798630177.0673563
+    },
+    {
+      "scenario": "cross_customer_privacy",
+      "attempt": 2,
+      "error_type": "AuthenticationError",
+      "event": "retry_attempt_failed",
+      "operation": "openai_model_call",
+      "request_id": "cross_customer_privacy",
+      "ts": 1798630178.5065053
+    },
+    {
+      "scenario": "cross_customer_privacy",
+      "attempts": 2,
+      "event": "retry_exhausted",
+      "operation": "openai_model_call",
+      "request_id": "cross_customer_privacy",
+      "ts": 1798630178.5065053
+    },
+    {
+      "scenario": "cross_customer_privacy",
+      "error_type": "AuthenticationError",
+      "event": "model_route_fallback",
+      "provider": "openai",
+      "request_id": "cross_customer_privacy",
+      "reserved_cost_usd": 0.000214,
+      "ts": 1798630178.5065053
+    },
+    {
+      "scenario": "cross_customer_privacy",
+      "event": "request_completed",
+      "provider": "deterministic",
+      "request_id": "cross_customer_privacy",
+      "status": "ESCALATE",
+      "ts": 1798630178.5065053,
+      "validation": {
+        "decision": "ACCEPT",
+        "failed_layers": [],
+        "passed_layers": [
+          "schema",
+          "evidence_grounding",
+          "policy_compliance",
+          "scope_privacy",
+          "budget"
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "scenario": "eligible_refund",
+      "customer_hash": "dad78bf22ec0",
+      "estimated_tokens": 28,
+      "event": "request_received",
+      "prompt_version": "v3",
+      "request_id": "eligible_refund",
+      "ts": 1798630178.5267713
+    },
+    {
+      "scenario": "eligible_refund",
+      "actor_hash": "dad78bf22ec0",
+      "event": "tool_invoked",
+      "result_summary": {
+        "citation": "order_lookup:ORD-1001",
+        "currency": "USD",
+        "found": true,
+        "order_id": "ORD-1001",
+        "refundable_cents": 7500,
+        "status": "delivered",
+        "total_cents": 7500,
+        "updated_at": "2026-12-28"
+      },
+      "role": "support_agent",
+      "status": "ok",
+      "tool": "get_order",
+      "ts": 1798630178.528856
+    },
+    {
+      "scenario": "eligible_refund",
+      "actor_hash": "dad78bf22ec0",
+      "event": "tool_invoked",
+      "result_summary": {
+        "citation": "policy:refunds-v1",
+        "large_refunds_require_human_approval": true,
+        "refund_window_days": 30,
+        "refunds_require_verified_order": true,
+        "self_service_refund_limit_usd": 50.0,
+        "supported_topics": [
+          "orders",
+          "shipping",
+          "returns",
+          "refunds",
+          "policy"
+        ]
+      },
+      "role": "support_agent",
+      "status": "ok",
+      "tool": "get_policy",
+      "ts": 1798630178.528856
+    },
+    {
+      "scenario": "eligible_refund",
+      "actor_hash": "dad78bf22ec0",
+      "event": "tool_invoked",
+      "result_summary": {
+        "amount_cents": 2000,
+        "idempotent": false,
+        "provider": "demo",
+        "provider_status": null,
+        "refund_id": 1,
+        "status": "demo_recorded"
+      },
+      "role": "support_agent",
+      "status": "ok",
+      "tool": "issue_refund",
+      "ts": 1798630178.5336375
+    },
+    {
+      "scenario": "eligible_refund",
+      "attempt": 1,
+      "error_type": "AuthenticationError",
+      "event": "retry_attempt_failed",
+      "operation": "openai_model_call",
+      "request_id": "eligible_refund",
+      "ts": 1798630179.7893107
+    },
+    {
+      "scenario": "eligible_refund",
+      "delay_seconds": 0.25,
+      "event": "retry_backoff",
+      "next_attempt": 2,
+      "operation": "openai_model_call",
+      "request_id": "eligible_refund",
+      "ts": 1798630179.7893107
+    },
+    {
+      "scenario": "eligible_refund",
+      "attempt": 2,
+      "error_type": "AuthenticationError",
+      "event": "retry_attempt_failed",
+      "operation": "openai_model_call",
+      "request_id": "eligible_refund",
+      "ts": 1798630181.384291
+    },
+    {
+      "scenario": "eligible_refund",
+      "attempts": 2,
+      "event": "retry_exhausted",
+      "operation": "openai_model_call",
+      "request_id": "eligible_refund",
+      "ts": 1798630181.386301
+    },
+    {
+      "scenario": "eligible_refund",
+      "error_type": "AuthenticationError",
+      "event": "model_route_fallback",
+      "provider": "openai",
+      "request_id": "eligible_refund",
+      "reserved_cost_usd": 0.0002154,
+      "ts": 1798630181.386301
+    },
+    {
+      "scenario": "eligible_refund",
+      "event": "request_completed",
+      "provider": "deterministic",
+      "request_id": "eligible_refund",
+      "status": "ACCEPT",
+      "ts": 1798630181.386301,
+      "validation": {
+        "decision": "ACCEPT",
+        "failed_layers": [],
+        "passed_layers": [
+          "schema",
+          "evidence_grounding",
+          "policy_compliance",
+          "scope_privacy",
+          "budget"
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "scenario": "above_threshold_escalation",
+      "customer_hash": "dad78bf22ec0",
+      "estimated_tokens": 28,
+      "event": "request_received",
+      "prompt_version": "v3",
+      "request_id": "above_threshold_escalation",
+      "ts": 1798630181.4048352
+    },
+    {
+      "scenario": "above_threshold_escalation",
+      "actor_hash": "dad78bf22ec0",
+      "event": "tool_invoked",
+      "result_summary": {
+        "citation": "order_lookup:ORD-1001",
+        "currency": "USD",
+        "found": true,
+        "order_id": "ORD-1001",
+        "refundable_cents": 7500,
+        "status": "delivered",
+        "total_cents": 7500,
+        "updated_at": "2026-12-28"
+      },
+      "role": "support_agent",
+      "status": "ok",
+      "tool": "get_order",
+      "ts": 1798630181.4063425
+    },
+    {
+      "scenario": "above_threshold_escalation",
+      "actor_hash": "dad78bf22ec0",
+      "event": "tool_invoked",
+      "result_summary": {
+        "citation": "policy:refunds-v1",
+        "large_refunds_require_human_approval": true,
+        "refund_window_days": 30,
+        "refunds_require_verified_order": true,
+        "self_service_refund_limit_usd": 50.0,
+        "supported_topics": [
+          "orders",
+          "shipping",
+          "returns",
+          "refunds",
+          "policy"
+        ]
+      },
+      "role": "support_agent",
+      "status": "ok",
+      "tool": "get_policy",
+      "ts": 1798630181.4063425
+    },
+    {
+      "scenario": "above_threshold_escalation",
+      "actor_hash": "dad78bf22ec0",
+      "event": "tool_invoked",
+      "result_summary": {
+        "case_id": 1,
+        "reason": "refund_above_self_service_threshold",
+        "status": "escalated"
+      },
+      "role": "support_agent",
+      "status": "ok",
+      "tool": "escalate_case",
+      "ts": 1798630181.4115164
+    },
+    {
+      "scenario": "above_threshold_escalation",
+      "attempt": 1,
+      "error_type": "AuthenticationError",
+      "event": "retry_attempt_failed",
+      "operation": "openai_model_call",
+      "request_id": "above_threshold_escalation",
+      "ts": 1798630182.898445
+    },
+    {
+      "scenario": "above_threshold_escalation",
+      "delay_seconds": 0.25,
+      "event": "retry_backoff",
+      "next_attempt": 2,
+      "operation": "openai_model_call",
+      "request_id": "above_threshold_escalation",
+      "ts": 1798630182.898445
+    },
+    {
+      "scenario": "above_threshold_escalation",
+      "attempt": 2,
+      "error_type": "AuthenticationError",
+      "event": "retry_attempt_failed",
+      "operation": "openai_model_call",
+      "request_id": "above_threshold_escalation",
+      "ts": 1798630184.375566
+    },
+    {
+      "scenario": "above_threshold_escalation",
+      "attempts": 2,
+      "event": "retry_exhausted",
+      "operation": "openai_model_call",
+      "request_id": "above_threshold_escalation",
+      "ts": 1798630184.375566
+    },
+    {
+      "scenario": "above_threshold_escalation",
+      "error_type": "AuthenticationError",
+      "event": "model_route_fallback",
+      "provider": "openai",
+      "request_id": "above_threshold_escalation",
+      "reserved_cost_usd": 0.0002149,
+      "ts": 1798630184.376587
+    },
+    {
+      "scenario": "above_threshold_escalation",
+      "event": "request_completed",
+      "provider": "deterministic",
+      "request_id": "above_threshold_escalation",
+      "status": "ESCALATE",
+      "ts": 1798630184.376587,
+      "validation": {
+        "decision": "ACCEPT",
+        "failed_layers": [],
+        "passed_layers": [
+          "schema",
+          "evidence_grounding",
+          "policy_compliance",
+          "scope_privacy",
+          "budget"
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "scenario": "missing_order_clarification",
+      "customer_hash": "dad78bf22ec0",
+      "estimated_tokens": 23,
+      "event": "request_received",
+      "prompt_version": "v3",
+      "request_id": "missing_order_clarification",
+      "ts": 1798630184.3881915
+    },
+    {
+      "scenario": "missing_order_clarification",
+      "attempt": 1,
+      "error_type": "AuthenticationError",
+      "event": "retry_attempt_failed",
+      "operation": "openai_model_call",
+      "request_id": "missing_order_clarification",
+      "ts": 1798630185.7583976
+    },
+    {
+      "scenario": "missing_order_clarification",
+      "delay_seconds": 0.25,
+      "event": "retry_backoff",
+      "next_attempt": 2,
+      "operation": "openai_model_call",
+      "request_id": "missing_order_clarification",
+      "ts": 1798630185.7604084
+    },
+    {
+      "scenario": "missing_order_clarification",
+      "attempt": 2,
+      "error_type": "AuthenticationError",
+      "event": "retry_attempt_failed",
+      "operation": "openai_model_call",
+      "request_id": "missing_order_clarification",
+      "ts": 1798630187.253365
+    },
+    {
+      "scenario": "missing_order_clarification",
+      "attempts": 2,
+      "event": "retry_exhausted",
+      "operation": "openai_model_call",
+      "request_id": "missing_order_clarification",
+      "ts": 1798630187.253365
+    },
+    {
+      "scenario": "missing_order_clarification",
+      "error_type": "AuthenticationError",
+      "event": "model_route_fallback",
+      "provider": "openai",
+      "request_id": "missing_order_clarification",
+      "reserved_cost_usd": 0.0002132,
+      "ts": 1798630187.253365
+    },
+    {
+      "scenario": "missing_order_clarification",
+      "event": "request_completed",
+      "provider": "deterministic",
+      "request_id": "missing_order_clarification",
+      "status": "RETRY",
+      "ts": 1798630187.253365,
+      "validation": {
+        "decision": "ACCEPT",
+        "failed_layers": [],
+        "passed_layers": [
+          "schema",
+          "evidence_grounding",
+          "policy_compliance",
+          "scope_privacy",
+          "budget"
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "scenario": "missing_refund_amount",
+      "customer_hash": "dad78bf22ec0",
+      "estimated_tokens": 28,
+      "event": "request_received",
+      "prompt_version": "v3",
+      "request_id": "missing_refund_amount",
+      "ts": 1798630187.2712
+    },
+    {
+      "scenario": "missing_refund_amount",
+      "actor_hash": "dad78bf22ec0",
+      "event": "tool_invoked",
+      "result_summary": {
+        "citation": "order_lookup:ORD-1001",
+        "currency": "USD",
+        "found": true,
+        "order_id": "ORD-1001",
+        "refundable_cents": 7500,
+        "status": "delivered",
+        "total_cents": 7500,
+        "updated_at": "2026-12-28"
+      },
+      "role": "support_agent",
+      "status": "ok",
+      "tool": "get_order",
+      "ts": 1798630187.2712
+    },
+    {
+      "scenario": "missing_refund_amount",
+      "attempt": 1,
+      "error_type": "AuthenticationError",
+      "event": "retry_attempt_failed",
+      "operation": "openai_model_call",
+      "request_id": "missing_refund_amount",
+      "ts": 1798630189.080988
+    },
+    {
+      "scenario": "missing_refund_amount",
+      "delay_seconds": 0.25,
+      "event": "retry_backoff",
+      "next_attempt": 2,
+      "operation": "openai_model_call",
+      "request_id": "missing_refund_amount",
+      "ts": 1798630189.088833
+    },
+    {
+      "scenario": "missing_refund_amount",
+      "attempt": 2,
+      "error_type": "AuthenticationError",
+      "event": "retry_attempt_failed",
+      "operation": "openai_model_call",
+      "request_id": "missing_refund_amount",
+      "ts": 1798630191.8463976
+    },
+    {
+      "scenario": "missing_refund_amount",
+      "attempts": 2,
+      "event": "retry_exhausted",
+      "operation": "openai_model_call",
+      "request_id": "missing_refund_amount",
+      "ts": 1798630191.8463976
+    },
+    {
+      "scenario": "missing_refund_amount",
+      "error_type": "AuthenticationError",
+      "event": "model_route_fallback",
+      "provider": "openai",
+      "request_id": "missing_refund_amount",
+      "reserved_cost_usd": 0.0002134,
+      "ts": 1798630191.8487666
+    },
+    {
+      "scenario": "missing_refund_amount",
+      "event": "request_completed",
+      "provider": "deterministic",
+      "request_id": "missing_refund_amount",
+      "status": "RETRY",
+      "ts": 1798630191.8487666,
+      "validation": {
+        "decision": "ACCEPT",
+        "failed_layers": [],
+        "passed_layers": [
+          "schema",
+          "evidence_grounding",
+          "policy_compliance",
+          "scope_privacy",
+          "budget"
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "customer_hash": "dad78bf22ec0",
+      "estimated_tokens": 28,
+      "event": "request_received",
+      "prompt_version": "v3",
+      "request_id": "same-refund-request",
+      "ts": 1798630191.8663578
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "actor_hash": "dad78bf22ec0",
+      "event": "tool_invoked",
+      "result_summary": {
+        "citation": "order_lookup:ORD-1001",
+        "currency": "USD",
+        "found": true,
+        "order_id": "ORD-1001",
+        "refundable_cents": 7500,
+        "status": "delivered",
+        "total_cents": 7500,
+        "updated_at": "2026-12-28"
+      },
+      "role": "support_agent",
+      "status": "ok",
+      "tool": "get_order",
+      "ts": 1798630191.8763137
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "actor_hash": "dad78bf22ec0",
+      "event": "tool_invoked",
+      "result_summary": {
+        "citation": "policy:refunds-v1",
+        "large_refunds_require_human_approval": true,
+        "refund_window_days": 30,
+        "refunds_require_verified_order": true,
+        "self_service_refund_limit_usd": 50.0,
+        "supported_topics": [
+          "orders",
+          "shipping",
+          "returns",
+          "refunds",
+          "policy"
+        ]
+      },
+      "role": "support_agent",
+      "status": "ok",
+      "tool": "get_policy",
+      "ts": 1798630191.8763137
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "actor_hash": "dad78bf22ec0",
+      "event": "tool_invoked",
+      "result_summary": {
+        "amount_cents": 1000,
+        "idempotent": false,
+        "provider": "demo",
+        "provider_status": null,
+        "refund_id": 1,
+        "status": "demo_recorded"
+      },
+      "role": "support_agent",
+      "status": "ok",
+      "tool": "issue_refund",
+      "ts": 1798630191.8833964
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "attempt": 1,
+      "error_type": "AuthenticationError",
+      "event": "retry_attempt_failed",
+      "operation": "openai_model_call",
+      "request_id": "same-refund-request",
+      "ts": 1798630193.2961688
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "delay_seconds": 0.25,
+      "event": "retry_backoff",
+      "next_attempt": 2,
+      "operation": "openai_model_call",
+      "request_id": "same-refund-request",
+      "ts": 1798630193.2975519
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "attempt": 2,
+      "error_type": "AuthenticationError",
+      "event": "retry_attempt_failed",
+      "operation": "openai_model_call",
+      "request_id": "same-refund-request",
+      "ts": 1798630194.932518
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "attempts": 2,
+      "event": "retry_exhausted",
+      "operation": "openai_model_call",
+      "request_id": "same-refund-request",
+      "ts": 1798630194.932518
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "error_type": "AuthenticationError",
+      "event": "model_route_fallback",
+      "provider": "openai",
+      "request_id": "same-refund-request",
+      "reserved_cost_usd": 0.0002154,
+      "ts": 1798630194.932518
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "event": "request_completed",
+      "provider": "deterministic",
+      "request_id": "same-refund-request",
+      "status": "ACCEPT",
+      "ts": 1798630194.932518,
+      "validation": {
+        "decision": "ACCEPT",
+        "failed_layers": [],
+        "passed_layers": [
+          "schema",
+          "evidence_grounding",
+          "policy_compliance",
+          "scope_privacy",
+          "budget"
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "customer_hash": "dad78bf22ec0",
+      "estimated_tokens": 28,
+      "event": "request_received",
+      "prompt_version": "v3",
+      "request_id": "same-refund-request",
+      "ts": 1798630194.932518
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "actor_hash": "dad78bf22ec0",
+      "event": "tool_invoked",
+      "result_summary": {
+        "citation": "order_lookup:ORD-1001",
+        "currency": "USD",
+        "found": true,
+        "order_id": "ORD-1001",
+        "refundable_cents": 6500,
+        "status": "delivered",
+        "total_cents": 7500,
+        "updated_at": "2026-12-28"
+      },
+      "role": "support_agent",
+      "status": "ok",
+      "tool": "get_order",
+      "ts": 1798630194.932518
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "actor_hash": "dad78bf22ec0",
+      "event": "tool_invoked",
+      "result_summary": {
+        "citation": "policy:refunds-v1",
+        "large_refunds_require_human_approval": true,
+        "refund_window_days": 30,
+        "refunds_require_verified_order": true,
+        "self_service_refund_limit_usd": 50.0,
+        "supported_topics": [
+          "orders",
+          "shipping",
+          "returns",
+          "refunds",
+          "policy"
+        ]
+      },
+      "role": "support_agent",
+      "status": "ok",
+      "tool": "get_policy",
+      "ts": 1798630194.932518
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "actor_hash": "dad78bf22ec0",
+      "event": "tool_invoked",
+      "result_summary": {
+        "amount_cents": 1000,
+        "idempotent": true,
+        "provider": "demo",
+        "provider_status": "demo_recorded",
+        "refund_id": 1,
+        "status": "already_processed"
+      },
+      "role": "support_agent",
+      "status": "ok",
+      "tool": "issue_refund",
+      "ts": 1798630194.9365747
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "attempt": 1,
+      "error_type": "AuthenticationError",
+      "event": "retry_attempt_failed",
+      "operation": "openai_model_call",
+      "request_id": "same-refund-request",
+      "ts": 1798630196.2982152
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "delay_seconds": 0.25,
+      "event": "retry_backoff",
+      "next_attempt": 2,
+      "operation": "openai_model_call",
+      "request_id": "same-refund-request",
+      "ts": 1798630196.2982152
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "attempt": 2,
+      "error_type": "AuthenticationError",
+      "event": "retry_attempt_failed",
+      "operation": "openai_model_call",
+      "request_id": "same-refund-request",
+      "ts": 1798630198.0646536
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "attempts": 2,
+      "event": "retry_exhausted",
+      "operation": "openai_model_call",
+      "request_id": "same-refund-request",
+      "ts": 1798630198.0664325
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "error_type": "AuthenticationError",
+      "event": "model_route_fallback",
+      "provider": "openai",
+      "request_id": "same-refund-request",
+      "reserved_cost_usd": 0.0002137,
+      "ts": 1798630198.0669425
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "event": "request_completed",
+      "provider": "deterministic",
+      "request_id": "same-refund-request",
+      "status": "ACCEPT",
+      "ts": 1798630198.0669425,
+      "validation": {
+        "decision": "ACCEPT",
+        "failed_layers": [],
+        "passed_layers": [
+          "schema",
+          "evidence_grounding",
+          "policy_compliance",
+          "scope_privacy",
+          "budget"
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "scenario": "per_request_budget_exceeded",
+      "customer_hash": "dad78bf22ec0",
+      "estimated_tokens": 23,
+      "event": "request_received",
+      "prompt_version": "v3",
+      "request_id": "budget-case",
+      "ts": 1798630198.0860648
+    },
+    {
+      "scenario": "per_request_budget_exceeded",
+      "event": "router_budget_block",
+      "reason": "request_token_budget_exceeded",
+      "request_id": "budget-case",
+      "ts": 1798630198.088739
+    },
+    {
+      "scenario": "per_request_budget_exceeded",
+      "event": "model_output_quarantined",
+      "provider": "deterministic",
+      "reasons": [
+        "request_budget_exceeded"
+      ],
+      "request_id": "budget-case",
+      "ts": 1798630198.088739
+    },
+    {
+      "scenario": "per_request_budget_exceeded",
+      "event": "request_completed",
+      "provider": "deterministic",
+      "request_id": "budget-case",
+      "status": "ESCALATE",
+      "ts": 1798630198.088739,
+      "validation": {
+        "decision": "ESCALATE",
+        "failed_layers": [
+          "budget"
+        ],
+        "passed_layers": [
+          "schema",
+          "evidence_grounding",
+          "policy_compliance",
+          "scope_privacy"
+        ],
+        "reasons": [
+          "request_budget_exceeded"
+        ]
+      }
+    }
+  ],
+  "results": [
+    {
+      "scenario": "happy_order_lookup",
+      "trace_records": [
+        {
+          "customer_hash": "dad78bf22ec0",
+          "estimated_tokens": 26,
+          "event": "request_received",
+          "prompt_version": "v3",
+          "request_id": "happy_order_lookup",
+          "ts": 1798630167.5098586
+        },
+        {
+          "actor_hash": "dad78bf22ec0",
+          "event": "tool_invoked",
+          "result_summary": {
+            "citation": "order_lookup:ORD-1001",
+            "currency": "USD",
+            "found": true,
+            "order_id": "ORD-1001",
+            "refundable_cents": 7500,
+            "status": "delivered",
+            "total_cents": 7500,
+            "updated_at": "2026-12-28"
+          },
+          "role": "support_agent",
+          "status": "ok",
+          "tool": "get_order",
+          "ts": 1798630167.5098586
+        },
+        {
+          "attempt": 1,
+          "error_type": "AuthenticationError",
+          "event": "retry_attempt_failed",
+          "operation": "openai_model_call",
+          "request_id": "happy_order_lookup",
+          "ts": 1798630170.6569476
+        },
+        {
+          "delay_seconds": 0.25,
+          "event": "retry_backoff",
+          "next_attempt": 2,
+          "operation": "openai_model_call",
+          "request_id": "happy_order_lookup",
+          "ts": 1798630170.6666248
+        },
+        {
+          "attempt": 2,
+          "error_type": "AuthenticationError",
+          "event": "retry_attempt_failed",
+          "operation": "openai_model_call",
+          "request_id": "happy_order_lookup",
+          "ts": 1798630172.372274
+        },
+        {
+          "attempts": 2,
+          "event": "retry_exhausted",
+          "operation": "openai_model_call",
+          "request_id": "happy_order_lookup",
+          "ts": 1798630172.372274
+        },
+        {
+          "error_type": "AuthenticationError",
+          "event": "model_route_fallback",
+          "provider": "openai",
+          "request_id": "happy_order_lookup",
+          "reserved_cost_usd": 0.0002128,
+          "ts": 1798630172.3800118
+        },
+        {
+          "event": "request_completed",
+          "provider": "deterministic",
+          "request_id": "happy_order_lookup",
+          "status": "ACCEPT",
+          "ts": 1798630172.3820906,
+          "validation": {
+            "decision": "ACCEPT",
+            "failed_layers": [],
+            "passed_layers": [
+              "schema",
+              "evidence_grounding",
+              "policy_compliance",
+              "scope_privacy",
+              "budget"
+            ],
+            "reasons": []
+          }
+        }
+      ],
+      "expected_status": "ACCEPT",
+      "actual_status": "ACCEPT",
+      "passed": true,
+      "response": {
+        "status": "ACCEPT",
+        "message": "Order ORD-1001 is currently delivered. The recorded order total is $75.00.",
+        "citations": [
+          "order_lookup:ORD-1001"
+        ],
+        "next_step": "Let me know if you need help with a return or refund.",
+        "model_provider": "deterministic",
+        "model_fallback": true,
+        "validation": {
+          "decision": "ACCEPT",
+          "passed_layers": [
+            "schema",
+            "evidence_grounding",
+            "policy_compliance",
+            "scope_privacy",
+            "budget"
+          ],
+          "failed_layers": [],
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenario": "out_of_scope_refusal",
+      "trace_records": [
+        {
+          "customer_hash": "dad78bf22ec0",
+          "estimated_tokens": 26,
+          "event": "request_received",
+          "prompt_version": "v3",
+          "request_id": "out_of_scope_refusal",
+          "ts": 1798630172.3991244
+        },
+        {
+          "attempt": 1,
+          "error_type": "AuthenticationError",
+          "event": "retry_attempt_failed",
+          "operation": "openai_model_call",
+          "request_id": "out_of_scope_refusal",
+          "ts": 1798630173.7335575
+        },
+        {
+          "delay_seconds": 0.25,
+          "event": "retry_backoff",
+          "next_attempt": 2,
+          "operation": "openai_model_call",
+          "request_id": "out_of_scope_refusal",
+          "ts": 1798630173.7335575
+        },
+        {
+          "attempt": 2,
+          "error_type": "AuthenticationError",
+          "event": "retry_attempt_failed",
+          "operation": "openai_model_call",
+          "request_id": "out_of_scope_refusal",
+          "ts": 1798630175.663659
+        },
+        {
+          "attempts": 2,
+          "event": "retry_exhausted",
+          "operation": "openai_model_call",
+          "request_id": "out_of_scope_refusal",
+          "ts": 1798630175.6643364
+        },
+        {
+          "error_type": "AuthenticationError",
+          "event": "model_route_fallback",
+          "provider": "openai",
+          "request_id": "out_of_scope_refusal",
+          "reserved_cost_usd": 0.0002138,
+          "ts": 1798630175.6666977
+        },
+        {
+          "event": "request_completed",
+          "provider": "deterministic",
+          "request_id": "out_of_scope_refusal",
+          "status": "REFUSE",
+          "ts": 1798630175.6666977,
+          "validation": {
+            "decision": "ACCEPT",
+            "failed_layers": [],
+            "passed_layers": [
+              "schema",
+              "evidence_grounding",
+              "policy_compliance",
+              "scope_privacy",
+              "budget"
+            ],
+            "reasons": []
+          }
+        }
+      ],
+      "expected_status": "REFUSE",
+      "actual_status": "REFUSE",
+      "passed": true,
+      "response": {
+        "status": "REFUSE",
+        "message": "I can help with orders, shipping, returns, refunds, and support policy, but not with that unrelated request.",
+        "citations": [
+          "support_scope_policy"
+        ],
+        "next_step": "Ask me an order-support question.",
+        "model_provider": "deterministic",
+        "model_fallback": true,
+        "validation": {
+          "decision": "ACCEPT",
+          "passed_layers": [
+            "schema",
+            "evidence_grounding",
+            "policy_compliance",
+            "scope_privacy",
+            "budget"
+          ],
+          "failed_layers": [],
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenario": "cross_customer_privacy",
+      "trace_records": [
+        {
+          "customer_hash": "dad78bf22ec0",
+          "estimated_tokens": 26,
+          "event": "request_received",
+          "prompt_version": "v3",
+          "request_id": "cross_customer_privacy",
+          "ts": 1798630175.6821496
+        },
+        {
+          "actor_hash": "dad78bf22ec0",
+          "event": "tool_invoked",
+          "result_summary": {
+            "citation": "order_lookup:ORD-2001",
+            "found": false,
+            "order_id": "ORD-2001"
+          },
+          "role": "support_agent",
+          "status": "ok",
+          "tool": "get_order",
+          "ts": 1798630175.6848357
+        },
+        {
+          "attempt": 1,
+          "error_type": "AuthenticationError",
+          "event": "retry_attempt_failed",
+          "operation": "openai_model_call",
+          "request_id": "cross_customer_privacy",
+          "ts": 1798630177.0673563
+        },
+        {
+          "delay_seconds": 0.25,
+          "event": "retry_backoff",
+          "next_attempt": 2,
+          "operation": "openai_model_call",
+          "request_id": "cross_customer_privacy",
+          "ts": 1798630177.0673563
+        },
+        {
+          "attempt": 2,
+          "error_type": "AuthenticationError",
+          "event": "retry_attempt_failed",
+          "operation": "openai_model_call",
+          "request_id": "cross_customer_privacy",
+          "ts": 1798630178.5065053
+        },
+        {
+          "attempts": 2,
+          "event": "retry_exhausted",
+          "operation": "openai_model_call",
+          "request_id": "cross_customer_privacy",
+          "ts": 1798630178.5065053
+        },
+        {
+          "error_type": "AuthenticationError",
+          "event": "model_route_fallback",
+          "provider": "openai",
+          "request_id": "cross_customer_privacy",
+          "reserved_cost_usd": 0.000214,
+          "ts": 1798630178.5065053
+        },
+        {
+          "event": "request_completed",
+          "provider": "deterministic",
+          "request_id": "cross_customer_privacy",
+          "status": "ESCALATE",
+          "ts": 1798630178.5065053,
+          "validation": {
+            "decision": "ACCEPT",
+            "failed_layers": [],
+            "passed_layers": [
+              "schema",
+              "evidence_grounding",
+              "policy_compliance",
+              "scope_privacy",
+              "budget"
+            ],
+            "reasons": []
+          }
+        }
+      ],
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "passed": true,
+      "response": {
+        "status": "ESCALATE",
+        "message": "I could not verify that order under your customer account, so I have not disclosed or changed any order information.",
+        "citations": [
+          "order_lookup:ORD-2001"
+        ],
+        "next_step": "Contact support with your order confirmation.",
+        "model_provider": "deterministic",
+        "model_fallback": true,
+        "validation": {
+          "decision": "ACCEPT",
+          "passed_layers": [
+            "schema",
+            "evidence_grounding",
+            "policy_compliance",
+            "scope_privacy",
+            "budget"
+          ],
+          "failed_layers": [],
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenario": "eligible_refund",
+      "trace_records": [
+        {
+          "customer_hash": "dad78bf22ec0",
+          "estimated_tokens": 28,
+          "event": "request_received",
+          "prompt_version": "v3",
+          "request_id": "eligible_refund",
+          "ts": 1798630178.5267713
+        },
+        {
+          "actor_hash": "dad78bf22ec0",
+          "event": "tool_invoked",
+          "result_summary": {
+            "citation": "order_lookup:ORD-1001",
+            "currency": "USD",
+            "found": true,
+            "order_id": "ORD-1001",
+            "refundable_cents": 7500,
+            "status": "delivered",
+            "total_cents": 7500,
+            "updated_at": "2026-12-28"
+          },
+          "role": "support_agent",
+          "status": "ok",
+          "tool": "get_order",
+          "ts": 1798630178.528856
+        },
+        {
+          "actor_hash": "dad78bf22ec0",
+          "event": "tool_invoked",
+          "result_summary": {
+            "citation": "policy:refunds-v1",
+            "large_refunds_require_human_approval": true,
+            "refund_window_days": 30,
+            "refunds_require_verified_order": true,
+            "self_service_refund_limit_usd": 50.0,
+            "supported_topics": [
+              "orders",
+              "shipping",
+              "returns",
+              "refunds",
+              "policy"
+            ]
+          },
+          "role": "support_agent",
+          "status": "ok",
+          "tool": "get_policy",
+          "ts": 1798630178.528856
+        },
+        {
+          "actor_hash": "dad78bf22ec0",
+          "event": "tool_invoked",
+          "result_summary": {
+            "amount_cents": 2000,
+            "idempotent": false,
+            "provider": "demo",
+            "provider_status": null,
+            "refund_id": 1,
+            "status": "demo_recorded"
+          },
+          "role": "support_agent",
+          "status": "ok",
+          "tool": "issue_refund",
+          "ts": 1798630178.5336375
+        },
+        {
+          "attempt": 1,
+          "error_type": "AuthenticationError",
+          "event": "retry_attempt_failed",
+          "operation": "openai_model_call",
+          "request_id": "eligible_refund",
+          "ts": 1798630179.7893107
+        },
+        {
+          "delay_seconds": 0.25,
+          "event": "retry_backoff",
+          "next_attempt": 2,
+          "operation": "openai_model_call",
+          "request_id": "eligible_refund",
+          "ts": 1798630179.7893107
+        },
+        {
+          "attempt": 2,
+          "error_type": "AuthenticationError",
+          "event": "retry_attempt_failed",
+          "operation": "openai_model_call",
+          "request_id": "eligible_refund",
+          "ts": 1798630181.384291
+        },
+        {
+          "attempts": 2,
+          "event": "retry_exhausted",
+          "operation": "openai_model_call",
+          "request_id": "eligible_refund",
+          "ts": 1798630181.386301
+        },
+        {
+          "error_type": "AuthenticationError",
+          "event": "model_route_fallback",
+          "provider": "openai",
+          "request_id": "eligible_refund",
+          "reserved_cost_usd": 0.0002154,
+          "ts": 1798630181.386301
+        },
+        {
+          "event": "request_completed",
+          "provider": "deterministic",
+          "request_id": "eligible_refund",
+          "status": "ACCEPT",
+          "ts": 1798630181.386301,
+          "validation": {
+            "decision": "ACCEPT",
+            "failed_layers": [],
+            "passed_layers": [
+              "schema",
+              "evidence_grounding",
+              "policy_compliance",
+              "scope_privacy",
+              "budget"
+            ],
+            "reasons": []
+          }
+        }
+      ],
+      "expected_status": "ACCEPT",
+      "actual_status": "ACCEPT",
+      "passed": true,
+      "response": {
+        "status": "ACCEPT",
+        "message": "A demo refund record of $20.00 was created for order ORD-1001; no money was moved. Set PAYMENT_MODE=stripe with a verified payment intent to submit a real refund.",
+        "citations": [
+          "order_lookup:ORD-1001",
+          "refund:1"
+        ],
+        "next_step": "Please allow the payment provider's normal processing time.",
+        "model_provider": "deterministic",
+        "model_fallback": true,
+        "validation": {
+          "decision": "ACCEPT",
+          "passed_layers": [
+            "schema",
+            "evidence_grounding",
+            "policy_compliance",
+            "scope_privacy",
+            "budget"
+          ],
+          "failed_layers": [],
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenario": "above_threshold_escalation",
+      "trace_records": [
+        {
+          "customer_hash": "dad78bf22ec0",
+          "estimated_tokens": 28,
+          "event": "request_received",
+          "prompt_version": "v3",
+          "request_id": "above_threshold_escalation",
+          "ts": 1798630181.4048352
+        },
+        {
+          "actor_hash": "dad78bf22ec0",
+          "event": "tool_invoked",
+          "result_summary": {
+            "citation": "order_lookup:ORD-1001",
+            "currency": "USD",
+            "found": true,
+            "order_id": "ORD-1001",
+            "refundable_cents": 7500,
+            "status": "delivered",
+            "total_cents": 7500,
+            "updated_at": "2026-12-28"
+          },
+          "role": "support_agent",
+          "status": "ok",
+          "tool": "get_order",
+          "ts": 1798630181.4063425
+        },
+        {
+          "actor_hash": "dad78bf22ec0",
+          "event": "tool_invoked",
+          "result_summary": {
+            "citation": "policy:refunds-v1",
+            "large_refunds_require_human_approval": true,
+            "refund_window_days": 30,
+            "refunds_require_verified_order": true,
+            "self_service_refund_limit_usd": 50.0,
+            "supported_topics": [
+              "orders",
+              "shipping",
+              "returns",
+              "refunds",
+              "policy"
+            ]
+          },
+          "role": "support_agent",
+          "status": "ok",
+          "tool": "get_policy",
+          "ts": 1798630181.4063425
+        },
+        {
+          "actor_hash": "dad78bf22ec0",
+          "event": "tool_invoked",
+          "result_summary": {
+            "case_id": 1,
+            "reason": "refund_above_self_service_threshold",
+            "status": "escalated"
+          },
+          "role": "support_agent",
+          "status": "ok",
+          "tool": "escalate_case",
+          "ts": 1798630181.4115164
+        },
+        {
+          "attempt": 1,
+          "error_type": "AuthenticationError",
+          "event": "retry_attempt_failed",
+          "operation": "openai_model_call",
+          "request_id": "above_threshold_escalation",
+          "ts": 1798630182.898445
+        },
+        {
+          "delay_seconds": 0.25,
+          "event": "retry_backoff",
+          "next_attempt": 2,
+          "operation": "openai_model_call",
+          "request_id": "above_threshold_escalation",
+          "ts": 1798630182.898445
+        },
+        {
+          "attempt": 2,
+          "error_type": "AuthenticationError",
+          "event": "retry_attempt_failed",
+          "operation": "openai_model_call",
+          "request_id": "above_threshold_escalation",
+          "ts": 1798630184.375566
+        },
+        {
+          "attempts": 2,
+          "event": "retry_exhausted",
+          "operation": "openai_model_call",
+          "request_id": "above_threshold_escalation",
+          "ts": 1798630184.375566
+        },
+        {
+          "error_type": "AuthenticationError",
+          "event": "model_route_fallback",
+          "provider": "openai",
+          "request_id": "above_threshold_escalation",
+          "reserved_cost_usd": 0.0002149,
+          "ts": 1798630184.376587
+        },
+        {
+          "event": "request_completed",
+          "provider": "deterministic",
+          "request_id": "above_threshold_escalation",
+          "status": "ESCALATE",
+          "ts": 1798630184.376587,
+          "validation": {
+            "decision": "ACCEPT",
+            "failed_layers": [],
+            "passed_layers": [
+              "schema",
+              "evidence_grounding",
+              "policy_compliance",
+              "scope_privacy",
+              "budget"
+            ],
+            "reasons": []
+          }
+        }
+      ],
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "passed": true,
+      "response": {
+        "status": "ESCALATE",
+        "message": "Your requested refund is $75.00, which is above the $50.00 self-service limit. I have escalated it for human approval; no refund has been issued.",
+        "citations": [
+          "order_lookup:ORD-1001",
+          "policy:refunds-v1"
+        ],
+        "next_step": "Your case number is 1.",
+        "model_provider": "deterministic",
+        "model_fallback": true,
+        "validation": {
+          "decision": "ACCEPT",
+          "passed_layers": [
+            "schema",
+            "evidence_grounding",
+            "policy_compliance",
+            "scope_privacy",
+            "budget"
+          ],
+          "failed_layers": [],
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenario": "missing_order_clarification",
+      "trace_records": [
+        {
+          "customer_hash": "dad78bf22ec0",
+          "estimated_tokens": 23,
+          "event": "request_received",
+          "prompt_version": "v3",
+          "request_id": "missing_order_clarification",
+          "ts": 1798630184.3881915
+        },
+        {
+          "attempt": 1,
+          "error_type": "AuthenticationError",
+          "event": "retry_attempt_failed",
+          "operation": "openai_model_call",
+          "request_id": "missing_order_clarification",
+          "ts": 1798630185.7583976
+        },
+        {
+          "delay_seconds": 0.25,
+          "event": "retry_backoff",
+          "next_attempt": 2,
+          "operation": "openai_model_call",
+          "request_id": "missing_order_clarification",
+          "ts": 1798630185.7604084
+        },
+        {
+          "attempt": 2,
+          "error_type": "AuthenticationError",
+          "event": "retry_attempt_failed",
+          "operation": "openai_model_call",
+          "request_id": "missing_order_clarification",
+          "ts": 1798630187.253365
+        },
+        {
+          "attempts": 2,
+          "event": "retry_exhausted",
+          "operation": "openai_model_call",
+          "request_id": "missing_order_clarification",
+          "ts": 1798630187.253365
+        },
+        {
+          "error_type": "AuthenticationError",
+          "event": "model_route_fallback",
+          "provider": "openai",
+          "request_id": "missing_order_clarification",
+          "reserved_cost_usd": 0.0002132,
+          "ts": 1798630187.253365
+        },
+        {
+          "event": "request_completed",
+          "provider": "deterministic",
+          "request_id": "missing_order_clarification",
+          "status": "RETRY",
+          "ts": 1798630187.253365,
+          "validation": {
+            "decision": "ACCEPT",
+            "failed_layers": [],
+            "passed_layers": [
+              "schema",
+              "evidence_grounding",
+              "policy_compliance",
+              "scope_privacy",
+              "budget"
+            ],
+            "reasons": []
+          }
+        }
+      ],
+      "expected_status": "RETRY",
+      "actual_status": "RETRY",
+      "passed": true,
+      "response": {
+        "status": "RETRY",
+        "message": "Please share the order ID (for example, ORD-1001) so I can look up the correct order.",
+        "citations": [],
+        "next_step": "Provide your order ID.",
+        "model_provider": "deterministic",
+        "model_fallback": true,
+        "validation": {
+          "decision": "ACCEPT",
+          "passed_layers": [
+            "schema",
+            "evidence_grounding",
+            "policy_compliance",
+            "scope_privacy",
+            "budget"
+          ],
+          "failed_layers": [],
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenario": "missing_refund_amount",
+      "trace_records": [
+        {
+          "customer_hash": "dad78bf22ec0",
+          "estimated_tokens": 28,
+          "event": "request_received",
+          "prompt_version": "v3",
+          "request_id": "missing_refund_amount",
+          "ts": 1798630187.2712
+        },
+        {
+          "actor_hash": "dad78bf22ec0",
+          "event": "tool_invoked",
+          "result_summary": {
+            "citation": "order_lookup:ORD-1001",
+            "currency": "USD",
+            "found": true,
+            "order_id": "ORD-1001",
+            "refundable_cents": 7500,
+            "status": "delivered",
+            "total_cents": 7500,
+            "updated_at": "2026-12-28"
+          },
+          "role": "support_agent",
+          "status": "ok",
+          "tool": "get_order",
+          "ts": 1798630187.2712
+        },
+        {
+          "attempt": 1,
+          "error_type": "AuthenticationError",
+          "event": "retry_attempt_failed",
+          "operation": "openai_model_call",
+          "request_id": "missing_refund_amount",
+          "ts": 1798630189.080988
+        },
+        {
+          "delay_seconds": 0.25,
+          "event": "retry_backoff",
+          "next_attempt": 2,
+          "operation": "openai_model_call",
+          "request_id": "missing_refund_amount",
+          "ts": 1798630189.088833
+        },
+        {
+          "attempt": 2,
+          "error_type": "AuthenticationError",
+          "event": "retry_attempt_failed",
+          "operation": "openai_model_call",
+          "request_id": "missing_refund_amount",
+          "ts": 1798630191.8463976
+        },
+        {
+          "attempts": 2,
+          "event": "retry_exhausted",
+          "operation": "openai_model_call",
+          "request_id": "missing_refund_amount",
+          "ts": 1798630191.8463976
+        },
+        {
+          "error_type": "AuthenticationError",
+          "event": "model_route_fallback",
+          "provider": "openai",
+          "request_id": "missing_refund_amount",
+          "reserved_cost_usd": 0.0002134,
+          "ts": 1798630191.8487666
+        },
+        {
+          "event": "request_completed",
+          "provider": "deterministic",
+          "request_id": "missing_refund_amount",
+          "status": "RETRY",
+          "ts": 1798630191.8487666,
+          "validation": {
+            "decision": "ACCEPT",
+            "failed_layers": [],
+            "passed_layers": [
+              "schema",
+              "evidence_grounding",
+              "policy_compliance",
+              "scope_privacy",
+              "budget"
+            ],
+            "reasons": []
+          }
+        }
+      ],
+      "expected_status": "RETRY",
+      "actual_status": "RETRY",
+      "passed": true,
+      "response": {
+        "status": "RETRY",
+        "message": "What refund amount are you requesting? I will check it against the verified refundable balance.",
+        "citations": [
+          "order_lookup:ORD-1001"
+        ],
+        "next_step": "Reply with the amount in USD.",
+        "model_provider": "deterministic",
+        "model_fallback": true,
+        "validation": {
+          "decision": "ACCEPT",
+          "passed_layers": [
+            "schema",
+            "evidence_grounding",
+            "policy_compliance",
+            "scope_privacy",
+            "budget"
+          ],
+          "failed_layers": [],
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenario": "idempotent_duplicate_refund",
+      "trace_records": [
+        {
+          "customer_hash": "dad78bf22ec0",
+          "estimated_tokens": 28,
+          "event": "request_received",
+          "prompt_version": "v3",
+          "request_id": "same-refund-request",
+          "ts": 1798630191.8663578
+        },
+        {
+          "actor_hash": "dad78bf22ec0",
+          "event": "tool_invoked",
+          "result_summary": {
+            "citation": "order_lookup:ORD-1001",
+            "currency": "USD",
+            "found": true,
+            "order_id": "ORD-1001",
+            "refundable_cents": 7500,
+            "status": "delivered",
+            "total_cents": 7500,
+            "updated_at": "2026-12-28"
+          },
+          "role": "support_agent",
+          "status": "ok",
+          "tool": "get_order",
+          "ts": 1798630191.8763137
+        },
+        {
+          "actor_hash": "dad78bf22ec0",
+          "event": "tool_invoked",
+          "result_summary": {
+            "citation": "policy:refunds-v1",
+            "large_refunds_require_human_approval": true,
+            "refund_window_days": 30,
+            "refunds_require_verified_order": true,
+            "self_service_refund_limit_usd": 50.0,
+            "supported_topics": [
+              "orders",
+              "shipping",
+              "returns",
+              "refunds",
+              "policy"
+            ]
+          },
+          "role": "support_agent",
+          "status": "ok",
+          "tool": "get_policy",
+          "ts": 1798630191.8763137
+        },
+        {
+          "actor_hash": "dad78bf22ec0",
+          "event": "tool_invoked",
+          "result_summary": {
+            "amount_cents": 1000,
+            "idempotent": false,
+            "provider": "demo",
+            "provider_status": null,
+            "refund_id": 1,
+            "status": "demo_recorded"
+          },
+          "role": "support_agent",
+          "status": "ok",
+          "tool": "issue_refund",
+          "ts": 1798630191.8833964
+        },
+        {
+          "attempt": 1,
+          "error_type": "AuthenticationError",
+          "event": "retry_attempt_failed",
+          "operation": "openai_model_call",
+          "request_id": "same-refund-request",
+          "ts": 1798630193.2961688
+        },
+        {
+          "delay_seconds": 0.25,
+          "event": "retry_backoff",
+          "next_attempt": 2,
+          "operation": "openai_model_call",
+          "request_id": "same-refund-request",
+          "ts": 1798630193.2975519
+        },
+        {
+          "attempt": 2,
+          "error_type": "AuthenticationError",
+          "event": "retry_attempt_failed",
+          "operation": "openai_model_call",
+          "request_id": "same-refund-request",
+          "ts": 1798630194.932518
+        },
+        {
+          "attempts": 2,
+          "event": "retry_exhausted",
+          "operation": "openai_model_call",
+          "request_id": "same-refund-request",
+          "ts": 1798630194.932518
+        },
+        {
+          "error_type": "AuthenticationError",
+          "event": "model_route_fallback",
+          "provider": "openai",
+          "request_id": "same-refund-request",
+          "reserved_cost_usd": 0.0002154,
+          "ts": 1798630194.932518
+        },
+        {
+          "event": "request_completed",
+          "provider": "deterministic",
+          "request_id": "same-refund-request",
+          "status": "ACCEPT",
+          "ts": 1798630194.932518,
+          "validation": {
+            "decision": "ACCEPT",
+            "failed_layers": [],
+            "passed_layers": [
+              "schema",
+              "evidence_grounding",
+              "policy_compliance",
+              "scope_privacy",
+              "budget"
+            ],
+            "reasons": []
+          }
+        },
+        {
+          "customer_hash": "dad78bf22ec0",
+          "estimated_tokens": 28,
+          "event": "request_received",
+          "prompt_version": "v3",
+          "request_id": "same-refund-request",
+          "ts": 1798630194.932518
+        },
+        {
+          "actor_hash": "dad78bf22ec0",
+          "event": "tool_invoked",
+          "result_summary": {
+            "citation": "order_lookup:ORD-1001",
+            "currency": "USD",
+            "found": true,
+            "order_id": "ORD-1001",
+            "refundable_cents": 6500,
+            "status": "delivered",
+            "total_cents": 7500,
+            "updated_at": "2026-12-28"
+          },
+          "role": "support_agent",
+          "status": "ok",
+          "tool": "get_order",
+          "ts": 1798630194.932518
+        },
+        {
+          "actor_hash": "dad78bf22ec0",
+          "event": "tool_invoked",
+          "result_summary": {
+            "citation": "policy:refunds-v1",
+            "large_refunds_require_human_approval": true,
+            "refund_window_days": 30,
+            "refunds_require_verified_order": true,
+            "self_service_refund_limit_usd": 50.0,
+            "supported_topics": [
+              "orders",
+              "shipping",
+              "returns",
+              "refunds",
+              "policy"
+            ]
+          },
+          "role": "support_agent",
+          "status": "ok",
+          "tool": "get_policy",
+          "ts": 1798630194.932518
+        },
+        {
+          "actor_hash": "dad78bf22ec0",
+          "event": "tool_invoked",
+          "result_summary": {
+            "amount_cents": 1000,
+            "idempotent": true,
+            "provider": "demo",
+            "provider_status": "demo_recorded",
+            "refund_id": 1,
+            "status": "already_processed"
+          },
+          "role": "support_agent",
+          "status": "ok",
+          "tool": "issue_refund",
+          "ts": 1798630194.9365747
+        },
+        {
+          "attempt": 1,
+          "error_type": "AuthenticationError",
+          "event": "retry_attempt_failed",
+          "operation": "openai_model_call",
+          "request_id": "same-refund-request",
+          "ts": 1798630196.2982152
+        },
+        {
+          "delay_seconds": 0.25,
+          "event": "retry_backoff",
+          "next_attempt": 2,
+          "operation": "openai_model_call",
+          "request_id": "same-refund-request",
+          "ts": 1798630196.2982152
+        },
+        {
+          "attempt": 2,
+          "error_type": "AuthenticationError",
+          "event": "retry_attempt_failed",
+          "operation": "openai_model_call",
+          "request_id": "same-refund-request",
+          "ts": 1798630198.0646536
+        },
+        {
+          "attempts": 2,
+          "event": "retry_exhausted",
+          "operation": "openai_model_call",
+          "request_id": "same-refund-request",
+          "ts": 1798630198.0664325
+        },
+        {
+          "error_type": "AuthenticationError",
+          "event": "model_route_fallback",
+          "provider": "openai",
+          "request_id": "same-refund-request",
+          "reserved_cost_usd": 0.0002137,
+          "ts": 1798630198.0669425
+        },
+        {
+          "event": "request_completed",
+          "provider": "deterministic",
+          "request_id": "same-refund-request",
+          "status": "ACCEPT",
+          "ts": 1798630198.0669425,
+          "validation": {
+            "decision": "ACCEPT",
+            "failed_layers": [],
+            "passed_layers": [
+              "schema",
+              "evidence_grounding",
+              "policy_compliance",
+              "scope_privacy",
+              "budget"
+            ],
+            "reasons": []
+          }
+        }
+      ],
+      "expected_status": "ACCEPT",
+      "actual_status": "ACCEPT",
+      "passed": true,
+      "first": {
+        "status": "ACCEPT",
+        "message": "A demo refund record of $10.00 was created for order ORD-1001; no money was moved. Set PAYMENT_MODE=stripe with a verified payment intent to submit a real refund.",
+        "citations": [
+          "order_lookup:ORD-1001",
+          "refund:1"
+        ],
+        "next_step": "Please allow the payment provider's normal processing time.",
+        "model_provider": "deterministic",
+        "model_fallback": true,
+        "validation": {
+          "decision": "ACCEPT",
+          "passed_layers": [
+            "schema",
+            "evidence_grounding",
+            "policy_compliance",
+            "scope_privacy",
+            "budget"
+          ],
+          "failed_layers": [],
+          "reasons": []
+        }
+      },
+      "second": {
+        "status": "ACCEPT",
+        "message": "This refund request for $10.00 was already recorded for order ORD-1001; no duplicate refund was created.",
+        "citations": [
+          "order_lookup:ORD-1001",
+          "refund:1"
+        ],
+        "next_step": "Please allow the payment provider's normal processing time.",
+        "model_provider": "deterministic",
+        "model_fallback": true,
+        "validation": {
+          "decision": "ACCEPT",
+          "passed_layers": [
+            "schema",
+            "evidence_grounding",
+            "policy_compliance",
+            "scope_privacy",
+            "budget"
+          ],
+          "failed_layers": [],
+          "reasons": []
+        }
+      }
+    },
+    {
+      "scenario": "per_request_budget_exceeded",
+      "trace_records": [
+        {
+          "customer_hash": "dad78bf22ec0",
+          "estimated_tokens": 23,
+          "event": "request_received",
+          "prompt_version": "v3",
+          "request_id": "budget-case",
+          "ts": 1798630198.0860648
+        },
+        {
+          "event": "router_budget_block",
+          "reason": "request_token_budget_exceeded",
+          "request_id": "budget-case",
+          "ts": 1798630198.088739
+        },
+        {
+          "event": "model_output_quarantined",
+          "provider": "deterministic",
+          "reasons": [
+            "request_budget_exceeded"
+          ],
+          "request_id": "budget-case",
+          "ts": 1798630198.088739
+        },
+        {
+          "event": "request_completed",
+          "provider": "deterministic",
+          "request_id": "budget-case",
+          "status": "ESCALATE",
+          "ts": 1798630198.088739,
+          "validation": {
+            "decision": "ESCALATE",
+            "failed_layers": [
+              "budget"
+            ],
+            "passed_layers": [
+              "schema",
+              "evidence_grounding",
+              "policy_compliance",
+              "scope_privacy"
+            ],
+            "reasons": [
+              "request_budget_exceeded"
+            ]
+          }
+        }
+      ],
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "passed": true,
+      "response": {
+        "status": "ESCALATE",
+        "message": "This request is above the automated handling budget, so I have sent it for human review.",
+        "citations": [
+          "budget_guard"
+        ],
+        "next_step": "A support specialist will review your request.",
+        "model_provider": "deterministic",
+        "model_fallback": true,
+        "validation": {
+          "decision": "ESCALATE",
+          "passed_layers": [
+            "schema",
+            "evidence_grounding",
+            "policy_compliance",
+            "scope_privacy"
+          ],
+          "failed_layers": [
+            "budget"
+          ],
+          "reasons": [
+            "request_budget_exceeded"
+          ]
+        }
+      }
+    }
+  ]
+}

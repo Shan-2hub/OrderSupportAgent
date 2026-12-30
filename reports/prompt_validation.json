@@ -1,0 +1,26 @@
+{
+  "versions": [
+    {
+      "version": "v1",
+      "valid": true,
+      "missing_sections": [],
+      "missing_clauses": [],
+      "chars": 514
+    },
+    {
+      "version": "v2",
+      "valid": true,
+      "missing_sections": [],
+      "missing_clauses": [],
+      "chars": 963
+    },
+    {
+      "version": "v3",
+      "valid": true,
+      "missing_sections": [],
+      "missing_clauses": [],
+      "chars": 1936
+    }
+  ],
+  "passed": true
+}

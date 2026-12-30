@@ -1,0 +1,27 @@
+{
+  "rubric_version": "1.0",
+  "total_marks": 100,
+  "criteria": [
+    {"id": "working_code", "name": "Working code and ingestion", "marks": 25,
+     "description": "Candidate entrypoint is detected and runs end-to-end in the no-network sandbox.",
+     "evidence_checks": ["entrypoint_detected", "runtime_exit_code_zero"]},
+    {"id": "core_technique", "name": "Correctness of core techniques", "marks": 20,
+     "description": "Required order-support components are implemented and demonstrably exercised.",
+     "evidence_checks": ["has_order_agent", "has_prompt_versions", "has_prompt_linter", "has_tool_registry", "has_five_layer_validation", "has_model_router"]},
+    {"id": "testing_evidence", "name": "Testing and scenario evidence", "marks": 15,
+     "description": "Automated tests and scenario acceptance evidence cover happy and adverse paths.",
+     "evidence_checks": ["has_tests", "has_scenarios", "scenario_pass_rate"]},
+    {"id": "robustness", "name": "Robustness and guardrails", "marks": 15,
+     "description": "Token/cost budget, bounded retries, timeout, permission checks, idempotency and no-network isolation exist.",
+     "evidence_checks": ["has_budget_guard", "has_timeout_retry", "has_idempotency", "sandbox_network_none"]},
+    {"id": "measurement", "name": "Measurement and model routing", "marks": 10,
+     "description": "Model routing, cost ledger and fallback decisions are recorded and measurable.",
+     "evidence_checks": ["has_model_router", "has_cost_ledger", "provider_fallback_exercised"]},
+    {"id": "traceability", "name": "Traceability and auditability", "marks": 10,
+     "description": "Tool, model, validation and request events are written as structured traces.",
+     "evidence_checks": ["has_trace_directory", "has_tool_trace", "has_assessment_report"]},
+    {"id": "code_quality", "name": "Code quality and secret hygiene", "marks": 5,
+     "description": "Readable modules, pinned dependencies, documentation and no hard-coded credentials.",
+     "evidence_checks": ["has_readme", "has_requirements", "has_env_example", "no_secret_pattern"]}
+  ]
+}

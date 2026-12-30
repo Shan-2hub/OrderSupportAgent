@@ -1,0 +1,5 @@
+{"source":"synthetic-fixture","event":"request_received","request_ref":"req-demo-001","customer_ref":"cust-hash-a1","prompt_version":"v3"}
+{"source":"synthetic-fixture","event":"tool_invoked","tool":"get_order","role":"support_agent","actor_hash":"cust-hash-a1","status":"ok","evidence_ref":"order_lookup:ORD-1001"}
+{"source":"synthetic-fixture","event":"validation_completed","decision":"ACCEPT","passed_layers":["schema","grounding","policy","scope_privacy","budget"]}
+{"source":"synthetic-fixture","event":"model_route_fallback","provider":"deterministic","reason":"no_provider_configured"}
+{"source":"synthetic-fixture","event":"request_completed","request_ref":"req-demo-001","status":"ACCEPT"}

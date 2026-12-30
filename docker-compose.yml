@@ -1,0 +1,30 @@
+services:
+  order-support-api:
+    build: .
+    env_file:
+      - .env
+    environment:
+      # Used only when USE_OLLAMA=true and the local-model profile is enabled.
+      OLLAMA_BASE_URL: http://ollama:11434/v1
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./traces:/app/traces
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["local-model"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+
+volumes:
+  ollama-data:

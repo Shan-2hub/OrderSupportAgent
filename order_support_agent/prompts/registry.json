@@ -1,0 +1,8 @@
+{
+  "active_version": "v3",
+  "versions": {
+    "v1": "versions/v1.md",
+    "v2": "versions/v2.md",
+    "v3": "versions/v3.md"
+  }
+}

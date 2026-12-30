@@ -1,0 +1,4 @@
+{"source":"synthetic-fixture","event":"budget_rejected","reason":"input_token_budget_exceeded","estimated_tokens":6000,"budget":5000}
+{"source":"synthetic-fixture","event":"tool_permission_denied","tool":"issue_refund","role":"read_only","actor_hash":"cust-hash-b2"}
+{"source":"synthetic-fixture","event":"model_output_quarantined","reason":"ungrounded_numeric_claim","decision":"RETRY"}
+{"source":"synthetic-fixture","event":"refund_escalated","reason":"above_self_service_threshold","threshold_usd":50.0,"refund_issued":false}

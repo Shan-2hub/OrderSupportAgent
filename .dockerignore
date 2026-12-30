@@ -1,0 +1,15 @@
+.env
+.env.*
+.git
+.venv
+venv
+__pycache__
+.pytest_cache
+*.py[cod]
+*.sqlite3
+*.log
+traces/*.jsonl
+reports/latest
+reports/run-*
+node_modules
+.DS_Store
